@@ -1,0 +1,166 @@
+
+/* ==============================
+   SUPPORT SERVICES SECTION
+============================== */
+
+.supportSection {
+  width: 100%;
+  padding: 22px 0;
+  background: var(--c-ffffff);
+  position: relative;
+  overflow: hidden;
+}
+
+/* ==============================
+   SUPPORT ITEM
+============================== */
+
+.supportItem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  padding: 5px 5px 8px;
+  position: relative;
+  transition: all 0.4s ease;
+  will-change: transform, opacity;
+}
+
+/* Vertical Divider */
+
+.supportItem::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: 1px;
+  background: #b8c2d8;
+}
+
+.supportSection .row > div:last-child .supportItem::after {
+  display: none;
+}
+
+/* ==============================
+   ICON
+============================== */
+
+.supportIcon svg {
+  width: 30px;
+  height: 30px;
+  color: var(--c-ffffff);
+  transition: transform 0.4s ease;
+}
+
+.supportItem:hover .supportIcon svg {
+  transform: scale(1.12);
+}
+
+/* Icon Hover */
+
+.supportItem:hover .supportIcon {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(32, 69, 183, 0.2);
+}
+
+.supportItem:hover .supportIcon svg {
+  transform: scale(1.12);
+}
+
+/* ==============================
+   HEADING
+============================== */
+
+.supportItem h3 {
+  margin: 0;
+  transition: color 0.3s ease;
+}
+
+.supportItem:hover h3 {
+  color: var(--c-2045B7);
+}
+.supportIcon {
+  width: 75px;
+  height: 75px;
+  min-width: 75px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--lg-180deg);
+}
+
+/* ==============================
+   RESPONSIVE
+============================== */
+
+@media (max-width: 1199px) {
+  .supportItem {
+    gap: 12px;
+    padding: 5px 15px;
+  }
+
+  .supportIcon {
+    width: 65px;
+    height: 65px;
+    min-width: 65px;
+  }
+}
+
+@media (max-width: 767px) {
+  .supportSection {
+    padding: 20px 0;
+  }
+
+  .supportItem {
+    justify-content: flex-start;
+    padding: 15px 5px;
+    min-height: auto;
+  }
+
+  /* Horizontal Divider on Mobile */
+
+  .supportItem::after {
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: auto;
+    width: 100%;
+    height: 1px;
+  }
+
+  .supportSection .row > div:last-child .supportItem::after {
+    display: none;
+  }
+
+  .supportIcon {
+    width: 58px;
+    height: 58px;
+    min-width: 58px;
+  }
+
+  .supportIcon svg {
+    width: 28px;
+    height: 28px;
+  }
+
+}
+
+@media (max-width: 575px) {
+  .supportItem {
+    gap: 15px;
+  }
+}
+
+/* ==============================
+   REDUCED MOTION
+============================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .supportItem,
+  .supportIcon,
+  .supportIcon svg {
+    transition: none;
+  }
+}

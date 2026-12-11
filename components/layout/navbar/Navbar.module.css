@@ -1,0 +1,260 @@
+
+/* HEADER */
+
+.pageHeader {
+  width: 100%;
+  padding: 30px 0;
+  position: absolute;
+  z-index: 999;
+}
+
+.navbar {
+  width: 100%;
+  min-height: 78px;
+  padding: 8px 20px 8px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--c-ffffff);
+  border: 1px solid #eeeeee;
+  border-radius: 50px;
+  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.06);
+}
+
+/* LOGO */
+
+.logo {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.logo img {
+  width: 170px;
+  height: auto;
+  object-fit: contain;
+}
+
+/* DESKTOP NAVIGATION */
+
+.desktopNav {
+  display: flex;
+  align-items: center;
+  gap: 35px;
+  margin: 0 auto;
+}
+
+.desktopNav a {
+  font-family: var(--font-Manrope);
+  font-size: var(--fs-16);
+  line-height: var(--lh-24);
+  font-weight: var(--fw-SemiBold);
+  color: var(--c-202025);
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.desktopNav a:hover {
+  color: var(--c-2045B7);
+}
+
+/* CONSULTATION BUTTON */
+
+.consultButton,
+.mobileCTA {
+  min-height: 56px;
+  padding: 0 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50px;
+  background: var(--lg-180deg);
+  color: var(--c-ffffff) !important;
+  font-family: var(--font-Manrope);
+  font-size: var(--fs-16);
+  line-height: var(--lh-24);
+  font-weight: var(--fw-SemiBold);
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.consultButton:hover,
+.mobileCTA:hover {
+  background: var(--c-001D77);
+  color: var(--c-ffffff) !important;
+}
+
+/* MOBILE TOGGLE */
+
+.menuToggle {
+  display: none;
+  width: 42px;
+  height: 42px;
+  padding: 8px;
+  border: 0;
+  background: transparent;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.menuToggle span {
+  width: 25px;
+  height: 2px;
+  background: var(--c-2045B7);
+  border-radius: 5px;
+}
+
+/* OVERLAY */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0, 12, 45, 0.55);
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.4s ease;
+}
+
+.overlayActive {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* OFFCANVAS */
+
+.offcanvas {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 400px;
+  max-width: 88%;
+  height: 100vh;
+  height: 100dvh;
+  padding: 25px;
+  background: var(--c-ffffff);
+  z-index: 1001;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  visibility: hidden;
+  transform: translateX(100%);
+  transition: transform 0.45s ease;
+}
+
+.offcanvasActive {
+  visibility: visible;
+  transform: translateX(0);
+}
+
+/* OFFCANVAS HEADER */
+
+.offcanvasHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 25px;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.offcanvasHeader img {
+  width: 150px;
+  height: auto;
+  object-fit: contain;
+}
+
+.closeButton {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 50%;
+  background: #f2f5fb;
+  color: var(--c-2045B7);
+  font-size: var(--fs-32);
+  cursor: pointer;
+}
+
+/* MOBILE NAVIGATION */
+
+.mobileNav {
+  display: flex;
+  flex-direction: column;
+  margin-top: 25px;
+}
+
+.mobileNav a {
+  padding: 18px 5px;
+  border-bottom: 1px solid #eeeeee;
+  color: var(--c-202025);
+  font-family: var(--font-Manrope);
+  font-size: var(--fs-16);
+  line-height: var(--lh-24);
+  font-weight: var(--fw-SemiBold);
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.mobileNav a:hover {
+  color: var(--c-2045B7);
+  padding-left: 12px;
+}
+
+/* MOBILE CTA */
+
+.mobileCTA {
+  width: 100%;
+  margin-top: 30px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1200px) {
+  .desktopNav {
+    gap: 20px;
+  }
+
+  .desktopNav a {
+    font-size: var(--fs-14);
+  }
+
+  .logo img {
+    width: 150px;
+  }
+}
+
+@media (max-width: 991px) {
+  .desktopNav,
+  .consultButton {
+    display: none;
+  }
+
+  .menuToggle {
+    display: flex;
+  }
+}
+
+@media (max-width: 575px) {
+  .pageHeader {
+    padding: 8px 10px;
+  }
+
+  .navbar {
+    min-height: 65px;
+    padding: 7px 15px;
+  }
+
+  .logo img {
+    width: 140px;
+  }
+
+  .offcanvas {
+    width: 340px;
+    padding: 20px;
+  }
+}

@@ -1,0 +1,138 @@
+
+.heroSection {
+  width: 100%;
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  border-radius: 15px;
+}
+
+.heroVideo {
+  object-fit: cover;
+    object-position: center;
+    z-index: 0;
+    width: calc(100% - 30px);
+    height: calc(100% - 30px);
+    margin: 15px auto;
+    position: absolute;
+    inset: 0;
+     border-radius: 15px;
+}
+
+.heroOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    90deg,
+    rgba(10, 31, 72, 0.58) 0%,
+    rgba(10, 31, 72, 0.28) 45%,
+    rgba(10, 31, 72, 0.02) 100%
+  );
+    width: calc(100% - 30px);
+    height: calc(100% - 30px);
+    margin: 15px auto;
+    border-radius: 15px;
+}
+
+.heroSection :global(.container) {
+  position: relative;
+  z-index: 2;
+}
+
+.heroContent {
+  max-width: 750px;
+  padding-bottom: 75px;
+  color: var(--c-ffffff);
+}
+
+.heroContent h1 {
+  color: var(--c-ffffff);
+  margin-bottom: 18px;
+  text-shadow: 0 2px 10px #00000033;
+}
+.heroContent p {
+  max-width: 580px;
+  color: var(--c-ffffff);
+  font-family: var(--font-Manrope);
+  font-size: var(--fs-16);
+  line-height: var(--lh-16);
+  margin-bottom: 25px;
+}
+
+.heroButtons {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.secondaryBtn {
+  min-height: 56px;
+  padding: 0 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--c-ffffff);
+  color: var(--c-202025);
+  border-radius: 50px;
+  font-family: var(--font-Manrope);
+  font-size: var(--fs-16);
+  font-weight: var(--fw-SemiBold);
+  text-decoration: none;
+  transition: all 0.4s ease;
+}
+
+.secondaryBtn:hover {
+  background: var(--c-2045B7);
+  color: var(--c-ffffff);
+  transform: translateY(-3px);
+}
+
+@media (max-width: 991px) {
+  .heroSection {
+    min-height: 700px;
+  }
+
+  .heroContent {
+    padding-bottom: 65px;
+  }
+}
+
+@media (max-width: 767px) {
+  .heroSection {
+    min-height: 650px;
+  }
+
+  .heroVideo {
+    object-position: 58% center;
+  }
+
+  .heroOverlay {
+    background: linear-gradient(
+      0deg,
+      rgba(10, 31, 72, 0.85),
+      rgba(10, 31, 72, 0.2)
+    );
+  }
+
+  .heroContent {
+    padding-bottom: 45px;
+  }
+
+  .heroContent h1 {
+    font-size: 46px;
+  }
+}
+
+@media (max-width: 575px) {
+  .heroSection {
+    min-height: 600px;
+  }
+
+  .heroContent h1 {
+    font-size: 40px;
+  }
+}
