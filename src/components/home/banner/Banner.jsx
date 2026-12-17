@@ -40,7 +40,7 @@ const Banner = () => {
         onError={(e) => console.error("Video error:", e.currentTarget.error)}
       >
         <source
-          src="/images/videos/hero-banner1.mp4"
+          src="/videos/hero-banner1.mp4"
           type="video/mp4"
         />
       </video>
