@@ -42,8 +42,8 @@ const Navbar = () => {
 
           {/* Desktop Navigation */}
           <nav className={styles.desktopNav}>
-            <a href="#about">About Us</a>
             <a href="#treatment">Treatment</a>
+            <a href="#about">About Us</a>
             <a href="#specialists">Specialists</a>
             <a href="#how-it-works">How its Work</a>
             <a href="#contact">Contact Us</a>
