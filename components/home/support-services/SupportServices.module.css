@@ -27,21 +27,18 @@
 }
 
 /* Vertical Divider */
-
+.supportItem { 
+  position: relative;
+}
 .supportItem::after {
   content: "";
   position: absolute;
   top: 0;
-  right: 0;
+  right: -15%;
   height: 100%;
   width: 1px;
   background: #b8c2d8;
 }
-
-.supportSection .row > div:last-child .supportItem::after {
-  display: none;
-}
-
 /* ==============================
    ICON
 ============================== */

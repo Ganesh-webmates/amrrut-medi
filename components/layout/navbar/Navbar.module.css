@@ -4,8 +4,12 @@
 .pageHeader {
   width: 100%;
   padding: 30px 0;
-  position: absolute;
+  position: fixed;
+  top: 0;
+  left: 0;
   z-index: 999;
+  transition: padding 0.3s ease, background 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 .navbar {
@@ -19,6 +23,18 @@
   border: 1px solid #eeeeee;
   border-radius: 50px;
   box-shadow: 0 2px 15px rgba(0, 0, 0, 0.06);
+  transition: min-height 0.3s ease, box-shadow 0.3s ease;
+}
+
+.scrolled {
+  padding: 12px 0;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.scrolled .navbar {
+  min-height: 68px;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.1);
 }
 
 /* LOGO */
@@ -242,6 +258,10 @@
 @media (max-width: 575px) {
   .pageHeader {
     padding: 8px 10px;
+  }
+
+  .scrolled {
+    padding: 6px 10px;
   }
 
   .navbar {

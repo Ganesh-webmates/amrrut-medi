@@ -1,0 +1,261 @@
+
+/* =====================================
+   MAIN SECTION
+===================================== */
+
+.acquisitionSection {
+  position: relative;
+  width: 100%;
+  padding: 100px 0;
+  background: var(--c-ffffff);
+  overflow: hidden;
+}
+
+.acquisitionWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* =====================================
+   BLUE CONTENT PANEL
+===================================== */
+
+.contentPanel {
+    border-radius: 20px 0 0 20px;
+    align-items: center;
+    margin-left: auto;
+    padding: 70px 0;
+    padding-left: 44%;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    position: relative;
+}
+
+/* Background decorative glow */
+.contentPanel::before {
+  content: "";
+  position: absolute;
+  width: 110%;
+  height: 100%;
+  right: -30%;
+  top:0;
+  border-radius: 30px 0 0 30px;
+  background-image: url(../../../public/images/bg/UK-patient-acquisition-bg.jpg)
+}
+
+.contentInner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+/* =====================================
+   LEFT IMAGE
+===================================== */
+
+.imageWrapper {
+  z-index: 3;
+  background: #e9eef5;
+  border-radius: 20px;
+  width: 40%;
+  height: calc(100% - 140px);
+  position: absolute;
+  top: 50%;
+  left: 0;
+  overflow: hidden;
+  transform: translateY(-50%);
+}
+
+.patientImage {
+  object-fit: cover;
+  object-position: center;
+}
+
+/* =====================================
+   SECTION BADGE
+===================================== */
+
+.contentInner :global(.section-title) {
+  color: var(--c-2045B7);
+  background: #D3DFFF;
+}
+
+/* =====================================
+   HEADING
+===================================== */
+
+.heading {
+  margin: 0 0 20px;
+  color: var(--c-ffffff);
+   font-size: var(--fs-60);
+  font-weight: var(--fw-SemiBold);
+  line-height: var(--lh-60);
+  font-family: var(--font-Oswald);
+}
+
+.heading span {
+  display: block;
+  color: #c8d9ff;
+}
+
+/* =====================================
+   ACQUISITION METHODS
+===================================== */
+
+.methodList {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.methodItem {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+/* GOLD ICON CIRCLE */
+
+.iconWrapper {
+  width: 74px;
+  height: 74px;
+  flex: 0 0 74px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--c-EDA543);
+  color: var(--c-ffffff);
+  font-size: var(--fs-32);
+}
+
+/* METHOD CONTENT */
+
+.methodContent {
+  flex: 1;
+  min-width: 0;
+}
+
+.methodContent h3 {
+  margin: 0 0 3px;
+  color: var(--c-ffffff);
+  font-family: var(--font-Oswald);
+  font-size: var(--fs-32);
+  font-weight: var(--fw-Medium);
+  line-height: var(--lh-32);
+}
+
+.methodContent p {
+  margin: 0;
+  color: #ffffffe0;
+  font-family: var(--font-Manrope);
+  font-size: var(--fs-18);
+  font-weight: var(--fw-Regular);
+  line-height: var(--lh-18);
+}
+
+/* =====================================
+   CONSULTATION BUTTON
+===================================== */
+
+.consultationBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--c-ffffff);
+  color: var(--c-2045B7);
+  font-family: var(--font-Manrope);
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.consultationBtn:hover {
+  background: var(--c-EDA543);
+  color: var(--c-ffffff);
+  transform: translateY(-3px);
+}
+
+/* =====================================
+   TABLET
+===================================== */
+
+@media (max-width: 991px) {
+  .acquisitionSection {
+    padding: 60px 0;
+  }
+
+  .acquisitionWrapper {
+    min-height: auto;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .contentPanel {
+    width: 100%;
+    min-height: auto;
+    padding: 260px 35px 40px;
+    border-radius: 16px;
+  }
+
+  .imageWrapper {
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 75%;
+    height: 280px;
+  }
+
+  .heading {
+    font-size: var(--fs-32);
+    line-height: var(--lh-42);
+  }
+
+  .methodList {
+    gap: 18px;
+  }
+}
+
+/* =====================================
+   MOBILE
+===================================== */
+
+@media (max-width: 575px) {
+  .acquisitionSection {
+    padding: 45px 0;
+  }
+
+  .contentPanel {
+    padding: 220px 20px 30px;
+    border-radius: 14px;
+  }
+
+  .imageWrapper {
+    width: calc(100% - 40px);
+    height: 235px;
+  }
+
+
+  .heading {
+    margin-bottom: 22px;
+  }
+
+  .methodList {
+    gap: 20px;
+  }
+
+  .methodItem {
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .iconWrapper {
+    width: 36px;
+    height: 36px;
+    flex-basis: 36px;
+  }
+
+}

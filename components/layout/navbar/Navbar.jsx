@@ -1,11 +1,26 @@
 
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import logo from "../../../public/images/amrrut-logo.jpg";
 import styles from "./Navbar.module.css";
 
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 20);
+    };
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
 
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
@@ -16,14 +31,16 @@ const Navbar = () => {
   }, [menuOpen]);
 
   return (
-    <header className={styles.pageHeader}>
+    <header
+      className={`${styles.pageHeader} ${isScrolled ? styles.scrolled : ""}`}
+    >
       <div className="container">
       <div className={styles.navbar}>
 
         {/* Logo */}
-        <a href="/" className={styles.logo}>
+        <Link href="/" className={styles.logo}>
           <Image src={logo} alt="Amrrut Medi Assistance" priority />
-        </a>
+        </Link>
 
         {/* Desktop Navigation */}
         <nav className={styles.desktopNav}>
@@ -65,9 +82,9 @@ const Navbar = () => {
         aria-hidden={!menuOpen}
       >
         <div className={styles.offcanvasHeader}>
-          <a href="/" onClick={() => setMenuOpen(false)}>
+          <Link href="/" onClick={() => setMenuOpen(false)}>
             <Image src={logo} alt="Amrrut Medi Assistance" />
-          </a>
+          </Link>
 
           <button
             type="button"

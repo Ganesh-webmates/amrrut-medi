@@ -11,6 +11,7 @@
   --c-0B2B8C: #0B2B8C;
   --c-001D77: #001D77;
   --c-3E87FD: #3E87FD;
+  --c-EDA543: #EDA543;
   --c-000000: #000000;
   --c-ffffff: #ffffff;
   --lg-180deg: linear-gradient(180deg, var(--c-205FF8) 0%, var(--c-0B2B8C) 100%);
@@ -29,6 +30,7 @@
   --fs-42: 42px;
   --fs-48: 48px;
   --fs-50: 50px;
+  --fs-60: 60px;
   --fs-80: 80px;
   --character-spacing-0: 0px;
   --lh-12: 22px;
@@ -42,6 +44,7 @@
   --lh-42: 52px;
   --lh-48: 58px;
   --lh-50: 60px;
+  --lh-60: 70px;
   --lh-80: 90px;
   --lh-inherit: inherit;
   --fw-Thin: 100;
@@ -179,7 +182,19 @@ p {
   line-height: var(--lh-16);
   color: var(--c-2045B7);
   font-weight: var(--fw-SemiBold);
-  margin-bottom: 10px;
+  padding: 8px 15px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 12px;
+  border-radius: 30px;
+  background:  #5e9cff1a;
+}
+.section-title span {
+  width: 10px;
+  height: 10px;
+  background: var(--c-EDA543);
+  border-radius: 50%;
 }
 .main-title {
   font-size: var(--fs-80);
@@ -289,7 +304,7 @@ p {
   position: relative;
   overflow: hidden;
   background: var(--lg-180deg);
-  color: var(--c-ffffff) !important;
+  color: var(--c-ffffff);
   font-family: var(--font-Manrope);
   font-size: var(--fs-16);
   line-height: var(--lh-24);
