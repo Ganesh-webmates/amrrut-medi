@@ -10,6 +10,9 @@ import UKPatientAcquisition from "./uk-patient-acquisition/UKPatientAcquisition"
 import PatientJourney from "./patient-journey/PatientJourney";
 import UKMumbaiSupport from "./uk-mumbai-support/UKMumbaiSupport";
 import FAQ from "./faq/FAQ";
+import ContactEnquiry from "./contact-enquiry/ContactEnquiry";
+
+
 
 const HomeComponents = () => {
   return (
@@ -24,6 +27,7 @@ const HomeComponents = () => {
        <PatientJourney />
        <UKMumbaiSupport />
        <FAQ />
+       <ContactEnquiry />
     </Layout>
   );
 };

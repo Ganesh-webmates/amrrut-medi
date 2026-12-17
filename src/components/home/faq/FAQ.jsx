@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { FaPlus, FaMinus, FaArrowRight } from "react-icons/fa";
 import styles from "./FAQ.module.css";
+import { GoArrowRight, GoPlus } from "react-icons/go";
+import { FiMinus } from "react-icons/fi";
 
 const categories = [
   "All",
@@ -152,9 +153,9 @@ export default function FAQ() {
 
                         <span className={styles.faqIcon}>
                           {isOpen ? (
-                            <FaMinus aria-hidden="true" />
+                            <FiMinus aria-hidden="true" />
                           ) : (
-                            <FaPlus aria-hidden="true" />
+                            <GoPlus aria-hidden="true" />
                           )}
                         </span>
                       </button>
@@ -176,7 +177,7 @@ export default function FAQ() {
               {/* VIEW ALL FAQ */}
               <a href="/faq" className={styles.viewAllBtn}>
                 View All FAQ
-                <FaArrowRight aria-hidden="true" />
+                <GoArrowRight aria-hidden="true" />
               </a>
 
             </div>

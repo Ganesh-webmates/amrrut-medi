@@ -44,8 +44,8 @@
   --lh-42: 52px;
   --lh-48: 58px;
   --lh-50: 60px;
-  --lh-60: 70px;
-  --lh-80: 90px;
+  --lh-60: 80px;
+  --lh-80: 100px;
   --lh-inherit: inherit;
   --fw-Thin: 100;
   --fw-ExtraLight: 200;
@@ -200,7 +200,7 @@ p {
   font-size: var(--fs-80);
   line-height: var(--lh-80);
   color: var(--c-202025);
-  font-weight: var(--fw-SemiBold);
+  font-weight: var(--fw-Medium);
   font-family: var(--font-Oswald);
   margin-bottom: 10px;
   position: relative;
@@ -221,7 +221,7 @@ p {
   font-size: var(--fs-42);
   line-height: var(--lh-42);
   color: var(--c-202025);
-  font-weight: var(--fw-SemiBold);
+  font-weight: var(--fw-Medium);
   font-family: var(--font-Oswald);
   margin-bottom: 10px;
   position: relative;
