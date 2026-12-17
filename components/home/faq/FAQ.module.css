@@ -1,0 +1,242 @@
+.faqSection {
+  position: relative;
+  width: 100%;
+  padding: 100px 0;
+  background: linear-gradient(180deg, #ffffff00 66.14%, #EFF5FF 100%);
+}
+
+.faqLeft {
+  position: sticky;
+  top: 100px;
+  padding-right: 15px;
+}
+
+.faqLeft :global(.section-title) {
+    background: #e3edff;
+    color: var(--c-2045B7);
+}
+
+.faqLeft h2 {
+  margin: 0;
+  color: var(--c-2045B7);
+  font-family: var(--font-Oswald);
+  font-size: var(--fs-60);
+  line-height: var(--lh-60);
+  font-weight: var(--fw-SemiBold);
+}
+
+.faqLeft h2 span {
+  display: block;
+}
+
+.faqRight {
+  width: 100%;
+  padding-left: 10px;
+}
+
+.categoryWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  width: 100%;
+  padding: 4px;
+  margin-bottom: 30px;
+  border-radius: 50px;
+  background: #edf5ff;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.categoryWrapper::-webkit-scrollbar {
+  display: none;
+}
+
+.categoryBtn {
+  flex: 1 0 auto;
+  min-height: 40px;
+  padding: 9px 16px;
+  border: none;
+  border-radius: 50px;
+  background: transparent;
+  color: var(--c-202025);
+  font-family: var(--font-Manrope);
+  font-size: var(--fs-20);
+  font-weight: var(--fw-Medium);
+  line-height: var(--lh-20);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.categoryBtn:hover {
+  color: var(--c-2045B7);
+}
+
+.activeCategory {
+  background: var(--lg-180deg);
+  color: var(--c-ffffff);
+  box-shadow: 0 4px 12px rgba(32, 69, 183, 0.15);
+}
+
+.activeCategory:hover {
+  color: var(--c-ffffff);
+}
+
+.faqList {
+  width: 100%;
+  border-top: 1px solid #E5E7EB;
+}
+
+.faqItem {
+  border-bottom: 1px solid #E5E7EB;
+}
+
+.faqQuestion {
+  width: 100%;
+  min-height: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 18px 8px 18px 0;
+  border: none;
+  background: transparent;
+  text-align: left;
+  color: var(--c-202025);
+  font-family: var(--font-Manrope);
+  font-size: var(--fs-24);
+  font-weight: var(--fw-Medium);
+  line-height: var(--lh-24);
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.faqQuestion:hover,
+.open .faqQuestion {
+  color: var(--c-2045B7);
+}
+
+.faqIcon {
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--c-2045B7);
+  font-size: var(--fs-20);
+  font-weight: var(--fw-Regular);
+  transition: transform 0.3s ease;
+}
+.faqIcon svg {
+ stroke-width: 1.5px;
+ stroke:  var(--c-2045B7);
+}
+
+.open .faqIcon {
+  transform: rotate(180deg);
+}
+
+.answerWrapper {
+  padding: 0 40px 20px 0;
+}
+
+.faqAnswer {
+  max-width: 850px;
+  margin: 0;
+  color: var(--c-6B7280);
+  font-family: var(--font-Manrope);
+  font-size: var(--fs-16);
+  font-weight: var(--fw-Regular);
+  line-height: var(--lh-16);
+}
+
+.viewAllBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 28px;
+  color: var(--c-2045B7);
+  font-family: var(--font-Manrope);
+  font-size: var(--fs-20);
+  font-weight: var(--fw-Regular);
+  line-height: var(--lh-20);
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.viewAllBtn svg {
+  transition: transform 0.3s ease;
+}
+
+.viewAllBtn:hover {
+  color: var(--c-0B2B8C);
+}
+
+.viewAllBtn:hover svg {
+  transform: translateX(5px);
+}
+
+@media (max-width: 991px) {
+  .faqSection {
+    padding: 55px 0 75px;
+  }
+
+  .faqLeft {
+    position: relative;
+    top: auto;
+    padding: 0;
+    margin-bottom: 30px;
+  }
+
+
+  .faqRight {
+    padding-left: 0;
+  }
+
+  .categoryWrapper {
+    justify-content: flex-start;
+    margin-bottom: 20px;
+  }
+}
+
+@media (max-width: 575px) {
+  .faqSection {
+    padding: 45px 0 60px;
+  }
+
+  .faqLeft {
+    margin-bottom: 25px;
+  }
+
+  .categoryWrapper {
+    gap: 5px;
+    padding: 4px;
+    margin-right: -12px;
+    width: calc(100% + 12px);
+    border-radius: 12px;
+  }
+
+  .categoryBtn {
+    min-height: 36px;
+    padding: 8px 13px;
+    font-size: var(--fs-12);
+  }
+
+  .faqQuestion {
+    min-height: 68px;
+    gap: 12px;
+    padding: 15px 3px 15px 0;
+  }
+
+
+  .answerWrapper {
+    padding-right: 25px;
+    padding-bottom: 16px;
+  }
+
+  .viewAllBtn {
+    margin-top: 22px;
+  }
+}

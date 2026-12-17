@@ -1,6 +1,3 @@
-
-"use client";
-
 import Image from "next/image";
 import {FaStethoscope, FaUsers, FaMicrophone, FaVideo,} from "react-icons/fa";
 import styles from "./UKPatientAcquisition.module.css";

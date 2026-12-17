@@ -8,6 +8,8 @@ import MedicalSpecialities from "./medical-specialities/MedicalSpecialities";
 import ClinicalPanel from "./clinical-panel/ClinicalPanel";
 import UKPatientAcquisition from "./uk-patient-acquisition/UKPatientAcquisition";
 import PatientJourney from "./patient-journey/PatientJourney";
+import UKMumbaiSupport from "./uk-mumbai-support/UKMumbaiSupport";
+import FAQ from "./faq/FAQ";
 
 const HomeComponents = () => {
   return (
@@ -20,6 +22,8 @@ const HomeComponents = () => {
        <ClinicalPanel />
        <UKPatientAcquisition />
        <PatientJourney />
+       <UKMumbaiSupport />
+       <FAQ />
     </Layout>
   );
 };
