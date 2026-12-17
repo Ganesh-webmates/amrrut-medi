@@ -1,6 +1,5 @@
 
 import React from "react";
-import { FaArrowRight } from "react-icons/fa";
 import styles from "./PatientCare.module.css";
 
 const PatientCare = () => {
@@ -17,7 +16,7 @@ const PatientCare = () => {
             Care that connects countries
           </span>
 
-          <h2 className="title">
+          <h2 className="title titleAnim">
             We believe every patient deserves access to the right medical
             expertise, thoughtful guidance and personal attention. By
             connecting UK patients with experienced specialists in Mumbai,

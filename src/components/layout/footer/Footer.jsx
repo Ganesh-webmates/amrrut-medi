@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { FaWhatsapp, FaFacebookF, FaInstagram } from "react-icons/fa";
 import { FiPhone, FiMail } from "react-icons/fi";
-import FooterLogo from "../../../public/images/amrrut-logo.png";
+import FooterLogo from "@/src/assets/images/amrrut-logo.jpg";
 import styles from "./Footer.module.css";
 
 const Footer = () => {
