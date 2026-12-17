@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useRef } from "react";
@@ -44,7 +43,7 @@ const CARD_WIDTHS = ["100%", "92%", "82%"];
 
 // Spacing between exposed card edges
 const PEEK_X = 0;
-const PEEK_Y = 12;
+const PEEK_Y = 88;
 const CARD_GAP = 12;
 
 export default function MedicalSpecialities() {
@@ -76,14 +75,14 @@ export default function MedicalSpecialities() {
               x: 0,
               y: 0,
               yPercent: index === 0 ? 0 : 110,
-              opacity: index === 0 ? 1 : 0,
+              opacity: 1,
               zIndex: index + 1,
             });
           });
 
           // Intro animation
           gsap.from(q("[data-intro]"), {
-            opacity: 0,
+            opacity: 1,
             y: 25,
             duration: 0.8,
             stagger: 0.12,
@@ -112,7 +111,7 @@ export default function MedicalSpecialities() {
             scrollTrigger: {
               trigger: section,
               start: "top top",
-              end: () => `+=${window.innerHeight * 2}`,
+              end: () => `+=${window.innerHeight * 3}`,
               pin: true,
               scrub: 0.8,
               anticipatePin: 1,
@@ -135,7 +134,7 @@ export default function MedicalSpecialities() {
                 duration: 1,
                 ease: "none",
               },
-              position
+              position,
             );
 
             // Older cards shift slightly left and upward.
@@ -151,45 +150,54 @@ export default function MedicalSpecialities() {
                   duration: 1,
                   ease: "none",
                 },
-                position
+                position,
               );
             });
           });
-        }
-      );
 
-      /* =========================================
-         MOBILE / TABLET / REDUCED MOTION
-      ========================================= */
+          const topY = -(2 * (PEEK_Y + CARD_GAP));
 
-      mm.add(
-        "(max-width: 991.98px), (prefers-reduced-motion: reduce)",
-        () => {
-          const cards = q("[data-card]");
-
-          // Reset all card positioning for normal layout.
-          gsap.set(cards, {
-            clearProps: "all",
+          // Middle card goes up first
+          timeline.to(cards[1], {
+            y: topY,
+            duration: 0.6,
+            ease: "power1.inOut",
           });
 
-          gsap.from(q("[data-intro], [data-card]"), {
-            opacity: 0,
-            y: 25,
-            duration: 0.7,
-            stagger: 0.12,
-            ease: "power3.out",
-            scrollTrigger: {
-              trigger: section,
-              start: "top 80%",
-              once: true,
-            },
+          timeline.to(cards[2], {
+            y: topY,
+            duration: 0.6,
+            ease: "power1.inOut",
           });
-        }
+
+          timeline.to({}, { duration: 0.3 });
+        },
       );
+
+      mm.add("(max-width: 991.98px), (prefers-reduced-motion: reduce)", () => {
+        const cards = q("[data-card]");
+
+        gsap.set(cards, {
+          clearProps: "all",
+        });
+
+        gsap.from(q("[data-intro], [data-card]"), {
+          opacity: 0,
+          y: 25,
+          duration: 0.7,
+          stagger: 0.12,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: section,
+            start: "top 80%",
+            once: true,
+          },
+        });
+      });
 
       return () => mm.revert();
     },
-    { scope: sectionRef }
+    { scope: sectionRef },
   );
 
   return (
@@ -201,11 +209,9 @@ export default function MedicalSpecialities() {
     >
       <div className="container-fluid px-0">
         <div className={`row g-0 ${styles.stage}`}>
-
           {/* LEFT CONTENT */}
           <div className={`col-lg-5 col-12 ${styles.left}`}>
             <div className={styles.leftContent}>
-
               <span className="section-title" data-intro>
                 <span></span>
                 Our Medical Specialities
@@ -216,32 +222,21 @@ export default function MedicalSpecialities() {
                 className={styles.heading}
                 data-intro
               >
-                <span className={styles.accent}>
-                  Three Specialities
-                </span>
+                <span className={styles.accent}>Three Specialities</span>
                 <br />
                 One Commitment To Your Wellbeing.
               </h2>
 
-              <a
-                href="#specialities-list"
-                className={styles.cta}
-                data-intro
-              >
+              <a href="#specialities-list" className="commonBtn " data-intro>
                 Explore Our Specialities
                 <FaArrowRight aria-hidden="true" />
               </a>
-
             </div>
           </div>
 
           {/* RIGHT CARD PANEL */}
           <div className={`col-lg-7 col-12 px-0`}>
-            <div
-              className={styles.deck}
-              data-deck
-              id="specialities-list"
-            >
+            <div className={styles.deck} data-deck id="specialities-list">
               {specialities.map((item, index) => (
                 <article
                   key={item.id}
@@ -260,19 +255,14 @@ export default function MedicalSpecialities() {
                   </div>
 
                   <div className={styles.cardContent}>
-                    <h3 className={styles.cardTitle}>
-                      {item.title}
-                    </h3>
+                    <h3 className={styles.cardTitle}>{item.title}</h3>
 
-                    <p className={styles.cardText}>
-                      {item.description}
-                    </p>
+                    <p className={styles.cardText}>{item.description}</p>
                   </div>
                 </article>
               ))}
             </div>
           </div>
-
         </div>
       </div>
     </section>
