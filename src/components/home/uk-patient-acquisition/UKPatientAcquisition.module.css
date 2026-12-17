@@ -1,4 +1,3 @@
-
 /* =====================================
    MAIN SECTION
 ===================================== */
@@ -22,15 +21,15 @@
 ===================================== */
 
 .contentPanel {
-    border-radius: 20px 0 0 20px;
-    align-items: center;
-    margin-left: auto;
-    padding: 70px 0;
-    padding-left: 44%;
-    width: 100%;
-    height: 100%;
-    display: flex;
-    position: relative;
+  border-radius: 20px 0 0 20px;
+  align-items: center;
+  margin-left: auto;
+  padding: 70px 0;
+  padding-left: 44%;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  position: relative;
 }
 
 /* Background decorative glow */
@@ -40,9 +39,9 @@
   width: 110%;
   height: 100%;
   right: -30%;
-  top:0;
+  top: 0;
   border-radius: 30px 0 0 30px;
-  background-image: url("@/src/assets/images/bg/UK-patient-acquisition-bg.jpg")
+  background-image: url("@/src/assets/images/bg/UK-patient-acquisition-bg.jpg");
 }
 
 .contentInner {
@@ -79,7 +78,7 @@
 
 .contentInner :global(.section-title) {
   color: var(--c-2045B7);
-  background: #D3DFFF;
+  background: #d3dfff;
 }
 
 /* =====================================
@@ -89,7 +88,7 @@
 .heading {
   margin: 0 0 20px;
   color: var(--c-ffffff);
-   font-size: var(--fs-60);
+  font-size: var(--fs-60);
   font-weight: var(--fw-SemiBold);
   line-height: var(--lh-60);
   font-family: var(--font-Oswald);
@@ -181,6 +180,59 @@
   transform: translateY(-3px);
 }
 
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .acquisitionSection {
+    padding: 70px 0;
+  }
+
+  .contentPanel {
+    padding: 50px 0 50px 43%;
+  }
+
+  .imageWrapper {
+    width: 39%;
+    height: calc(100% - 100px);
+  }
+
+  .heading {
+    margin-bottom: 12px;
+    font-size: 40px;
+    line-height: 1.2;
+  }
+
+  .heading span {
+    padding-top: 6px;
+  }
+
+  .methodList {
+    gap: 18px;
+    margin-bottom: 24px;
+    padding-top: 12px;
+  }
+
+  .methodItem {
+    gap: 14px;
+    margin-bottom: 0;
+  }
+
+  .iconWrapper {
+    width: 56px;
+    height: 56px;
+    flex-basis: 56px;
+    font-size: 24px;
+  }
+
+  .methodContent h3 {
+    font-size: 23px;
+    line-height: 1.3;
+  }
+
+  .methodContent p {
+    font-size: 15px;
+    line-height: 1.5;
+  }
+}
+
 /* =====================================
    TABLET
 ===================================== */
@@ -240,7 +292,6 @@
     height: 235px;
   }
 
-
   .heading {
     margin-bottom: 22px;
   }
@@ -259,5 +310,4 @@
     height: 36px;
     flex-basis: 36px;
   }
-
 }

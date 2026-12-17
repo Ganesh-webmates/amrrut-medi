@@ -6,6 +6,7 @@ import { FaStethoscope, FaUsers, FaMicrophone, FaVideo } from "react-icons/fa";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
 import styles from "./UKPatientAcquisition.module.css";
+import ukPatientImage from "@/src/assets/images/uk-patient-acquisition.jpg";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -93,7 +94,7 @@ export default function UKPatientAcquisition() {
           {/* LEFT IMAGE */}
           <div className={`${styles.imageWrapper} acquisitionImageAnim`}>
             <Image
-              src="/images/uk-patient-acquisition.jpg"
+              src={ukPatientImage}
               alt="Doctor consulting and supporting a patient"
               fill
               sizes="(max-width: 767px) 100vw, 35vw"

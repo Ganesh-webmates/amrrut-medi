@@ -8,6 +8,12 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 
 import styles from "./MedicalSpecialities.module.css";
+import boneIcon from "@/src/assets/images/icons/bone.png";
+import eyeIcon from "@/src/assets/images/icons/eye.png";
+import toothIcon from "@/src/assets/images/icons/tooth.png";
+import traumaImage from "@/src/assets/images/specialities/trauma-orthopaedics.jpg";
+import ophthalmologyImage from "@/src/assets/images/specialities/ophthalmology.jpg";
+import dentistryImage from "@/src/assets/images/specialities/implant-dentistry.jpg";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -15,7 +21,8 @@ const specialities = [
   {
     id: "trauma-orthopaedics",
     title: "Trauma & Orthopaedics",
-    image: "/images/specialities/trauma-orthopaedics.jpg",
+    image: traumaImage,
+    icon: boneIcon,
     alt: "Orthopaedic surgeon reviewing an X-ray with a patient",
     description:
       "Explore specialist care for knee and hip conditions, joint pain, mobility concerns and orthopaedic needs. Connect with experienced orthopaedic surgeons to understand suitable treatment options, from joint assessments to advanced surgical procedures.",
@@ -23,7 +30,8 @@ const specialities = [
   {
     id: "ophthalmology",
     title: "Ophthalmology",
-    image: "/images/specialities/ophthalmology.jpg",
+    image: ophthalmologyImage,
+    icon: eyeIcon,
     alt: "Ophthalmologist examining a patient's eyes",
     description:
       "Access detailed eye assessments for vision concerns, comprehensive eye evaluations and advanced ophthalmic care, with guidance tailored to individual needs.",
@@ -31,7 +39,8 @@ const specialities = [
   {
     id: "implant-dentistry",
     title: "Implant Dentistry",
-    image: "/images/specialities/implant-dentistry.jpg",
+    image: dentistryImage,
+    icon: toothIcon,
     alt: "Dentist treating a smiling patient",
     description:
       "Personalised dental consultations, implant treatment planning and restorative care focused on improving oral health, restoring smiles and supporting long-term dental wellbeing.",
@@ -176,23 +185,38 @@ export default function MedicalSpecialities() {
 
       mm.add("(max-width: 991.98px), (prefers-reduced-motion: reduce)", () => {
         const cards = q("[data-card]");
+        const introAndCards = q("[data-intro], [data-card]");
 
+        // Clear desktop pin transforms so cards/images are visible on resize
         gsap.set(cards, {
           clearProps: "all",
         });
-
-        gsap.from(q("[data-intro], [data-card]"), {
-          opacity: 0,
-          y: 25,
-          duration: 0.7,
-          stagger: 0.12,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: section,
-            start: "top 80%",
-            once: true,
-          },
+        gsap.set(introAndCards, {
+          opacity: 1,
+          y: 0,
+          x: 0,
+          yPercent: 0,
+          xPercent: 0,
         });
+
+        gsap.fromTo(
+          introAndCards,
+          { opacity: 0, y: 25 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.7,
+            stagger: 0.12,
+            ease: "power3.out",
+            immediateRender: false,
+            scrollTrigger: {
+              trigger: section,
+              start: "top 80%",
+              once: true,
+              toggleActions: "play none none none",
+            },
+          },
+        );
       });
 
       return () => mm.revert();
@@ -214,7 +238,7 @@ export default function MedicalSpecialities() {
             <div className={styles.leftContent}>
               <span className="section-title" data-intro>
                 <span></span>
-                Our Medical Specialities
+                Our Medical Specialitiessssssssss
               </span>
 
               <h2
@@ -243,6 +267,15 @@ export default function MedicalSpecialities() {
                   data-card
                   className={`${styles.card} ${styles[`card${index + 1}`]}`}
                 >
+                  <Image
+                    src={item.icon}
+                    alt=""
+                    aria-hidden="true"
+                    className={styles.cardIcon}
+                    width={420}
+                    height={420}
+                  />
+
                   <div className={styles.media}>
                     <Image
                       src={item.image}

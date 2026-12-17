@@ -35,12 +35,14 @@
 }
 
 .card {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 1rem;
   padding: 2rem 1.5rem;
   border-radius: 28px;
   color: var(--c-ffffff);
+  overflow: hidden;
   will-change: transform;
 }
 .card1 {
@@ -51,6 +53,24 @@
 }
 .card3 {
   background: linear-gradient(160deg, #2045b7, #2045b7);
+}
+
+.cardIcon {
+  position: absolute;
+  right: -8%;
+  bottom: -6%;
+  width: min(100%, 360px);
+  height: auto;
+  opacity: 0.18;
+  pointer-events: none;
+  z-index: 0;
+  user-select: none;
+}
+
+.media,
+.cardContent {
+  position: relative;
+  z-index: 1;
 }
 
 .media {
@@ -89,6 +109,8 @@
   opacity: 0.92;
 }
 
+
+
 /* ---------- Desktop: cards overlap in one fixed-height deck ---------- */
 @media (min-width: 992px) {
   .deck {
@@ -101,10 +123,16 @@
   .card {
     position: absolute;
     inset: 0;
-    height: 90%;
+    height: calc(100% + 100px);
     padding: 7.5rem 7rem;
     border-radius: 0 0 0 32px; /* bleeds to the right edge, as in Figma */
     box-shadow: -10px 0 30px rgba(10, 40, 100, 0.18);
+  }
+  .cardIcon {
+    right: 0;
+    bottom: 4%;
+    width: min(55%, 680px);
+    opacity: 0.8;
   }
   .media {
     flex: 1 1 auto;
