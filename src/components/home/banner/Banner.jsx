@@ -49,11 +49,6 @@ const Banner = () => {
 
       <div className="container">
         <div className={styles.heroContent}>
-
-          <span className="bannerContent">
-            AMRRUT MEDI ASSISTANCE
-          </span>
-
           <h1 className="main-title bannerContent">
             Better health begins
             <br />

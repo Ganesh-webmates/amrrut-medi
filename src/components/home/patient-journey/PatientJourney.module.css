@@ -6,7 +6,7 @@
 .journeySection {
   position: relative;
   width: 100%;
-  padding: 65px 0 80px;
+  padding: 100px 0 0px;
   overflow: hidden;
   background: #edf6ff;
 }
@@ -44,6 +44,7 @@
   border-radius: 20px;
   background: var(--c-ffffff);
   box-shadow: 0 4px 18px rgba(15, 45, 90, 0.09);
+      z-index: 11;
 }
 
 /* =====================================
@@ -97,7 +98,7 @@
   flex-direction: column;
   justify-content: center;
   min-width: 0;
-  min-height: 140px;
+  min-height: 70px;
 }
 
 .stepDetails {
@@ -149,9 +150,10 @@
   background: #5e9cff;
   width: 4px;
   position: absolute;
-  top: 70px;
-  bottom: 0px;
+  top: 65px;
+  bottom: 0;
   left: 74px;
+  height: 75%;
 }
 
 /* FILLED PROGRESS LINE */
