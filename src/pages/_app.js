@@ -37,12 +37,12 @@ export default function App({ Component, pageProps }) {
         });
 
         tlSplitBurrowing.from(chars, {
-          duration: 0.2,
+          duration: 0.5,
           opacity: 0.01,
-          x: -20,
-          y: 10,
+          x: -15,
+          y: 5,
           ease: "circ.out",
-          stagger: 0.02,
+          stagger: 0.05,
         });
 
         cleanups.push(() => {
@@ -57,7 +57,7 @@ export default function App({ Component, pageProps }) {
     ScrollTrigger.addEventListener("refresh", setupSplits);
     setupSplits();
     cleanups.push(() =>
-      ScrollTrigger.removeEventListener("refresh", setupSplits)
+      ScrollTrigger.removeEventListener("refresh", setupSplits),
     );
 
     return () => {

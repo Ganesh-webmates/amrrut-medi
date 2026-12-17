@@ -1,6 +1,13 @@
+"use client";
+
+import { useEffect, useRef } from "react";
 import Image from "next/image";
-import {FaStethoscope, FaUsers, FaMicrophone, FaVideo,} from "react-icons/fa";
+import { FaStethoscope, FaUsers, FaMicrophone, FaVideo } from "react-icons/fa";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
 import styles from "./UKPatientAcquisition.module.css";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const acquisitionMethods = [
   {
@@ -34,13 +41,57 @@ const acquisitionMethods = [
 ];
 
 export default function UKPatientAcquisition() {
+  const sectionRef = useRef(null);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top 75%",
+          toggleActions: "play none none none",
+        },
+      });
+
+      tl.from(".acquisitionImageAnim", {
+        x: -60,
+        opacity: 0,
+        duration: 1.2,
+        ease: "power3.out",
+      })
+        .from(
+          ".acquisitionContentAnim",
+          {
+            y: 40,
+            opacity: 0,
+            duration: 1,
+            stagger: 0.15,
+            ease: "power3.out",
+          },
+          "-=0.6",
+        )
+        .from(
+          ".acquisitionItemAnim",
+          {
+            y: 40,
+            opacity: 0,
+            duration: 0.8,
+            stagger: 0.2,
+            ease: "power3.out",
+          },
+          "-=0.4",
+        );
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <section className={styles.acquisitionSection}>
+    <section ref={sectionRef} className={styles.acquisitionSection}>
       <div className="container">
         <div className={styles.acquisitionWrapper}>
-
           {/* LEFT IMAGE */}
-          <div className={styles.imageWrapper}>
+          <div className={`${styles.imageWrapper} acquisitionImageAnim`}>
             <Image
               src="/images/uk-patient-acquisition.jpg"
               alt="Doctor consulting and supporting a patient"
@@ -52,43 +103,43 @@ export default function UKPatientAcquisition() {
 
           {/* RIGHT CONTENT PANEL */}
           <div className={styles.contentPanel}>
-
             <div className={styles.contentInner}>
-
               {/* SECTION BADGE */}
-              <span className="section-title" data-intro><span></span> UK Patient Acquisition</span>
-              
+              <span className="section-title acquisitionContentAnim" data-intro>
+                <span></span> UK Patient Acquisition
+              </span>
 
               {/* HEADING */}
-              <h2 className={styles.heading}>
-                How We Reach &
-                <span>Qualify UK Patients</span>
+              <h2 className={`${styles.heading} acquisitionContentAnim`}>
+                How We Reach &<span>Qualify UK Patients</span>
               </h2>
 
               {/* ACQUISITION LIST */}
               <div className={styles.methodList}>
                 {acquisitionMethods.map((item) => (
-                  <div className={styles.methodItem} key={item.id}>
-
-                    <div className={styles.iconWrapper}>
-                      {item.icon}
-                    </div>
+                  <div
+                    className={`${styles.methodItem} acquisitionItemAnim`}
+                    key={item.id}
+                  >
+                    <div className={styles.iconWrapper}>{item.icon}</div>
 
                     <div className={styles.methodContent}>
                       <h3>{item.title}</h3>
                       <p>{item.description}</p>
                     </div>
-
                   </div>
                 ))}
               </div>
 
               {/* CTA */}
-              <a href="#contact" className={`commonBtn ${styles.consultationBtn}`}>Book a Consultation</a>
-
+              <a
+                href="#contact"
+                className={`commonBtn ${styles.consultationBtn} acquisitionContentAnim`}
+              >
+                Book a Consultation
+              </a>
             </div>
           </div>
-
         </div>
       </div>
     </section>
