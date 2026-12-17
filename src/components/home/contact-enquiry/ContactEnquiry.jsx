@@ -28,7 +28,6 @@ export default function ContactEnquiry() {
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    // Connect your form API or backend here.
     console.log("Enquiry submitted:", formData);
   };
 

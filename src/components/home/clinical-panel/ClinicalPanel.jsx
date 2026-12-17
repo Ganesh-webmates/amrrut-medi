@@ -3,13 +3,14 @@ import Image from "next/image";
 import styles from "./ClinicalPanel.module.css";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
+import doctorImage from "@/src/assets/images/doctors/dr-dhananjay-parab.jpg";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const doctors = [
   {
     id: 1,
-    image: "/images/doctors/dr-dhananjay-parab.jpg",
+    image: doctorImage,
     imageAlt: "Dr. Dhananjay Parab",
     qualification: "MBBS, DNB Ortho, Joint Fellowship",
     name: "DR. DHANANJAY PARAB",
@@ -18,7 +19,7 @@ const doctors = [
   },
   {
     id: 2,
-    image: "/images/doctors/dr-dhananjay-parab.jpg",
+    image: doctorImage,
     imageAlt: "Dr. Saumil Sheth",
     qualification: "MS, DNB, FRCS, FICO",
     name: "DR. SAUMIL SHETH",
@@ -27,7 +28,7 @@ const doctors = [
   },
   {
     id: 3,
-    image: "/images/doctors/dr-dhananjay-parab.jpg",
+    image: doctorImage,
     imageAlt: "Dr. Namrata Shah",
     qualification: "Implant & cosmetic dentistry leader",
     name: "DR. NAMRATA SHAH",
@@ -68,7 +69,7 @@ const ClinicalPanel = () => {
         {/* SECTION HEADING */}
         <div className={styles.sectionHeader}>
           <span className="section-title clinicalAnim" data-intro>
-            <span></span> Our Medical Specialities
+            <span></span> Our Medical dsssSpecialities
           </span>
           <h2 className="title clinicalAnim">
             Meet The Amrrut Medi Mumbai Clinical Panel
