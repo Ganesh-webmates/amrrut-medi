@@ -91,6 +91,16 @@
   transform: translateY(-3px);
 }
 
+@media (max-width: 1280px) {
+  .heroSection {
+    min-height: 700px;
+}
+}
+@media (max-width: 991px) {
+  .heroContent {
+    max-width: 680px;
+}
+}
 @media (max-width: 991px) {
   .heroSection {
     min-height: 700px;

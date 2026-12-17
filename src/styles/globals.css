@@ -415,7 +415,35 @@ p {
 /* responsive css */
 @media (max-width: 1600px) {
   .container {
-    max-width: 1400px;
+    max-width: 1460px;
+  }
+ :root {
+    --fs-12: 11px;
+    --fs-14: 13px;
+    --fs-16: 15px;
+    --fs-18: 16px;
+    --fs-20: 18px;
+    --fs-24: 20px;
+    --fs-28: 24px;
+    --fs-32: 28px;
+    --fs-42: 32px;
+    --fs-48: 38px;
+    --fs-50: 40px;
+    --fs-60: 50px;
+    --fs-80: 70px;
+    --lh-12: 22px;
+    --lh-14: 24px;
+    --lh-16: 25px;
+    --lh-18: 26px;
+    --lh-20: 20px;
+    --lh-24: 24px;
+    --lh-28: 28px;
+    --lh-32: 32px;
+    --lh-42: 42px;
+    --lh-48: 48px;
+    --lh-50: 50px;
+    --lh-60: 70px;
+    --lh-80: 90px;
   }
 }
 @media (max-width: 1480px) {
@@ -428,6 +456,35 @@ p {
   .container {
     max-width: 100%;
     padding: 0 50px;
+  }
+  :root {
+    --fs-12: 11px;
+    --fs-14: 13px;
+    --fs-16: 15px;
+    --fs-18: 16px;
+    --fs-20: 17px;
+    --fs-24: 18px;
+    --fs-28: 20px;
+    --fs-32: 22px;
+    --fs-42: 24px;
+    --fs-48: 32px;
+    --fs-50: 34px;
+    --fs-60: 40px;
+    --fs-80: 60px;
+
+    --lh-12: 22px;
+    --lh-14: 24px;
+    --lh-16: 25px;
+    --lh-18: 26px;
+    --lh-20: 24px;
+    --lh-24: 24px;
+    --lh-28: 26px;
+    --lh-32: 34px;
+    --lh-42: 38px;
+    --lh-48: 44px;
+    --lh-50: 48px;
+    --lh-60: 55px;
+    --lh-80: 70px;
   }
 }
 @media (max-width: 1024px) {
