@@ -92,6 +92,22 @@
    RESPONSIVE
 ============================== */
 
+@media (max-width: 1600px) {
+  .supportIcon {
+  width: 60px;
+  height: 60px;
+  min-width: 60px;
+}
+.supportIcon svg {
+    width: 20px;
+    height: 20px;
+}
+}
+@media (max-width: 1480px) {
+  .supportItem:after {
+    right: -8%;
+  }
+}
 @media (max-width: 1199px) {
   .supportItem {
     gap: 12px;
@@ -99,9 +115,12 @@
   }
 
   .supportIcon {
-    width: 65px;
-    height: 65px;
-    min-width: 65px;
+    width: 50px;
+    height: 50px;
+    min-width: 50px;
+  }
+  .supportItem:after {
+    right: 15px;
   }
 }
 

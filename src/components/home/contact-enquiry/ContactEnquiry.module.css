@@ -106,72 +106,61 @@ background: #dce8ff;
    PHONE FIELD
 ===================================== */
 .phoneField {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   width: 100%;
-  min-height: 52px;
+  height: 52px;
+  padding: 0 14px;
+  border: 1px solid transparent;
   border-radius: 10px;
   background: #f4f4f4;
-  transition: all 0.3s ease;
 }
 
-/* Main phone input wrapper */
-.phoneField :global(.iti) {
-  width: 100%;
-  height: auto;
+.phoneField:focus-within {
+  border-color: var(--c-5e9cff);
+  background: #fff;
 }
-.phoneField :global(.iti__selected-dial-code) {
-  margin-left: 4px;
+
+.countryCode {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  color: var(--c-5E6166);
   font-family: var(--font-Manrope);
-  font-size: var(--fs-16);
-  font-weight: var(--fw-Regular);
-  line-height: var(--lh-16);
+  font-size: var(--fs-14);
 }
-/* Input field */
-.phoneField :global(.iti input) {
+
+.countryCode select {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: auto;
-  padding-top: 0px;
-  padding-bottom: 0px;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.countryFlag {
+  width: 24px;
+  height: 16px;
+  object-fit: cover;
+  border-radius: 2px;
+}
+
+.phoneField input {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
   border: none;
-  border-radius: 0px;
   outline: none;
   background: transparent;
+  font-family: var(--font-Manrope);
+  font-size: var(--fs-14);
   color: var(--c-202025);
-  font-family: var(--font-Manrope);
-  font-size: var(--fs-14);
-  box-shadow: none;
 }
-.phoneField :global(.iti__search-input), .phoneField :global(.iti__country) {
-    padding-top: 8px !important;
-    padding-bottom: 8px !important;
-}
-/* Focus */
-.phoneField :global(.iti input:focus) {
-  border-color: transparent;
-  background: transparent;
-  box-shadow: none;
-}
-
-/* Country flag and dial code button */
-.phoneField :global(.iti__selected-country) {
-  background: transparent;
-}
-.phoneField :global(.iti__selected-country-primary) {
-  padding: 0 ;
-}
-/* Dropdown */
-.phoneField :global(.iti__dropdown-content) {
-  z-index: 20;
-  border-radius: 10px;
-  font-family: var(--font-Manrope);
-}
-
-/* Country list */
-.phoneField :global(.iti__country-list) {
-  max-width: 100%;
-  font-family: var(--font-Manrope);
-  font-size: var(--fs-14);
-}
-
 /* =====================================
    CONSENT CHECKBOX
 ===================================== */
