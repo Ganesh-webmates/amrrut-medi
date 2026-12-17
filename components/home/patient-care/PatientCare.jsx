@@ -1,0 +1,37 @@
+
+import React from "react";
+import { FaArrowRight } from "react-icons/fa";
+import styles from "./PatientCare.module.css";
+
+const PatientCare = () => {
+  return (
+    <section className={styles.patientCareSection}>
+      <div className={`${styles.backgroundImage} patientCareBg`} />
+
+      <div className={styles.overlay}></div>
+
+      <div className="container">
+        <div className={`${styles.content} patientCareContent`}>
+          <span className="section-title">
+            <span></span>
+            Care that connects countries
+          </span>
+
+          <h2 className="title">
+            We believe every patient deserves access to the right medical
+            expertise, thoughtful guidance and personal attention. By
+            connecting UK patients with experienced specialists in Mumbai,
+            we make the journey towards treatment more informed, coordinated
+            and reassuring.
+          </h2>
+
+          <a href="#about" className="commonBtn">
+            Discover Amrrut Medi
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default PatientCare;

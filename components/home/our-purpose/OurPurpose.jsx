@@ -1,0 +1,77 @@
+
+import React from "react";
+import {FaUsers, FaConciergeBell, FaFileInvoice,} from "react-icons/fa";
+import styles from "./OurPurpose.module.css";
+
+const OurPurpose = () => {
+  return (
+    <section className={styles.purposeSection} id="our-purpose">
+      <div className="container">
+
+        {/* SECTION HEADING */}
+        <div className={styles.purposeHeader}>
+          <span className="section-title"><span></span>Our Purpose</span>
+          <h2 className="title">More Than A Connection,<br /><span>A Complete Support System</span></h2>
+        </div>
+
+        {/* PURPOSE CARDS */}
+        <div className="row g-0">
+
+          {/* ITEM 1 */}
+          <div className="col-lg-4 col-md-4 col-12">
+            <div className={styles.purposeCard}>
+              <div className={styles.purposeIcon}>
+                <FaUsers aria-hidden="true" />
+              </div>
+
+              <h3>Patient Outreach &amp; Pre-Screening</h3>
+
+              <p>
+                We connect UK patients with relevant medical specialists
+                through direct outreach, initial discussions and
+                pre-screening coordination.
+              </p>
+            </div>
+          </div>
+
+          {/* ITEM 2 */}
+          <div className="col-lg-4 col-md-4 col-12">
+            <div className={styles.purposeCard}>
+              <div className={styles.purposeIcon}>
+                <FaConciergeBell aria-hidden="true" />
+              </div>
+
+              <h3>Non-Clinical Concierge</h3>
+
+              <p>
+                From visa guidance and flight arrangements to accommodation,
+                recovery stays and personal escorts, we help organise the
+                practical details of your journey.
+              </p>
+            </div>
+          </div>
+
+          {/* ITEM 3 */}
+          <div className="col-lg-4 col-md-4 col-12">
+            <div className={styles.purposeCard}>
+              <div className={styles.purposeIcon}>
+                <FaFileInvoice aria-hidden="true" />
+              </div>
+
+              <h3>Direct Hospital Billing</h3>
+
+              <p>
+                Hospital invoices are settled directly with the respective
+                medical facilities, helping maintain clarity around
+                treatment-related payments.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default OurPurpose;

@@ -122,9 +122,6 @@
     padding-bottom: 45px;
   }
 
-  .heroContent h1 {
-    font-size: 46px;
-  }
 }
 
 @media (max-width: 575px) {
@@ -132,7 +129,4 @@
     min-height: 600px;
   }
 
-  .heroContent h1 {
-    font-size: 40px;
-  }
 }

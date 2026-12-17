@@ -4,6 +4,8 @@ import Link from "next/link";
 import { gsap } from "gsap";
 import styles from "./Banner.module.css";
 
+//deploying stage branch
+
 const Banner = () => {
   const bannerRef = useRef(null);
 
@@ -26,7 +28,7 @@ const Banner = () => {
       ref={bannerRef}
       className={`${styles.heroSection} sitePadding`}
     >
-      {/* Background Video */}
+     
       <video
         className={styles.heroVideo}
         autoPlay
@@ -38,15 +40,13 @@ const Banner = () => {
         onError={(e) => console.error("Video error:", e.currentTarget.error)}
       >
         <source
-          src="/images/videos/hero-banner.mp4"
+          src="/images/videos/hero-banner1.mp4"
           type="video/mp4"
         />
       </video>
 
-      {/* Overlay */}
       <div className={styles.heroOverlay}></div>
 
-      {/* Content */}
       <div className="container">
         <div className={styles.heroContent}>
 

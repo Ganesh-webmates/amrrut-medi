@@ -1,0 +1,295 @@
+
+/* =====================================
+   MAIN SECTION
+===================================== */
+
+.journeySection {
+  position: relative;
+  width: 100%;
+  padding: 65px 0 80px;
+  overflow: hidden;
+  background: #edf6ff;
+}
+
+/* =====================================
+   SECTION HEADER
+===================================== */
+
+.sectionHeader {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.sectionHeader :global(.section-title)  {
+  background: #dce9ff;
+  color: var(--c-2045B7);
+}
+
+.sectionHeader h2 {
+  margin: 0;
+  color: var(--c-202025);
+}
+
+.sectionHeader h2 span {
+  color: var(--c-2045B7);
+}
+
+/* =====================================
+   JOURNEY PANEL
+===================================== */
+
+.journeyPanel {
+  position: relative;
+  padding: 50px 50px 50px;
+  border-radius: 20px;
+  background: var(--c-ffffff);
+  box-shadow: 0 4px 18px rgba(15, 45, 90, 0.09);
+}
+
+/* =====================================
+   JOURNEY STEP
+===================================== */
+
+.journeyStep {
+  position: relative;
+  display: grid;
+  grid-template-columns: 100px minmax(0, 1fr);
+  align-items: start;
+  min-height: 100px;
+}
+
+/* =====================================
+   NUMBER CIRCLE
+===================================== */
+
+.stepNumber {
+  position: relative;
+  z-index: 2;
+  width: 53px;
+  height: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #5E9CFF;
+  color: var(--c-ffffff);
+  font-family: var(--font-Manrope);
+  font-size: var(--fs-28);
+  font-weight: var(--fw-SemiBold);
+  line-height: var(--lh-28);
+  transition: all 0.4s ease;
+}
+
+/* ACTIVE STEP */
+
+.journeyStep.active .stepNumber {
+  background: var(--c-2045B7);
+  transform: scale(1.08);
+  box-shadow: 0 0 0 5px rgba(94, 156, 255, 0.12);
+}
+
+/* =====================================
+   STEP CONTENT
+===================================== */
+
+.stepContent {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  min-height: 140px;
+}
+
+.stepDetails {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  align-items: center;
+}
+
+.stepDetails h3 {
+  margin: 0;
+  color: var(--c-202025);
+  font-family: var(--font-Oswald);
+  font-size: var(--fs-42);
+  line-height: var(--lh-42);
+  font-weight: var(--fw-SemiBold);
+}
+
+.stepDetails p {
+  margin: 0;
+  color: var(--c-5E6166);
+  font-family: var(--font-Manrope);
+  font-size: var(--fs-18);
+  font-weight: var(--fw-Regular);
+  line-height: var(--lh-18);
+}
+
+/* =====================================
+   DIVIDER
+===================================== */
+
+.stepDivider {
+  width: 100%;
+  height: 1px;
+  background: #e9edf2;
+  margin-top: 50px;
+  margin-bottom: 50px;
+}
+
+.journeyStep:last-child .stepDivider {
+  display: none;
+}
+
+/* =====================================
+   PROGRESS TRACK
+===================================== */
+
+.progressTrack {
+  z-index: 1;
+  background: #5e9cff;
+  width: 4px;
+  position: absolute;
+  top: 70px;
+  bottom: 0px;
+  left: 74px;
+}
+
+/* FILLED PROGRESS LINE */
+
+.progressLine {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--c-2045B7);
+  transform: scaleY(0);
+  transform-origin: top center;
+}
+
+/* =====================================
+   MOVING AIRPLANE
+===================================== */
+
+.timelinePlane {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  z-index: 5;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--c-001D77);
+  font-size: var(--fs-28);
+  border-radius: 50%;
+  transform: translate(-50%, -50%) rotate(90deg);
+  pointer-events: none;
+  will-change: top;
+}
+
+/* =====================================
+   TABLET
+===================================== */
+
+@media (max-width: 991px) {
+  .journeySection {
+    padding: 55px 0 65px;
+  }
+
+  .journeyPanel {
+    padding: 20px 25px;
+  }
+
+  .journeyStep {
+    grid-template-columns: 65px minmax(0, 1fr);
+    min-height: 110px;
+  }
+
+  .progressTrack {
+    left: 31px;
+    top: 48px;
+    bottom: 48px;
+  }
+
+  .stepDetails {
+    grid-template-columns: 170px minmax(0, 1fr);
+  }
+
+  .stepDetails h3 {
+    font-size: var(--fs-20);
+    line-height: var(--lh-28);
+  }
+}
+
+/* =====================================
+   MOBILE
+===================================== */
+
+@media (max-width: 575px) {
+  .journeySection {
+    padding: 45px 0 55px;
+  }
+
+  .sectionHeader {
+    margin-bottom: 22px;
+  }
+
+  .sectionHeader h2 {
+    font-size: var(--fs-28);
+    line-height: var(--lh-38);
+  }
+
+  .journeyPanel {
+    padding: 20px 15px;
+    border-radius: 14px;
+  }
+
+  .journeyStep {
+    grid-template-columns: 48px minmax(0, 1fr);
+    min-height: 125px;
+    align-items: start;
+  }
+
+  .stepNumber {
+    width: 34px;
+    height: 34px;
+    font-size: var(--fs-14);
+  }
+
+  .progressTrack {
+    left: 15px;
+    top: 38px;
+    bottom: 38px;
+  }
+
+  .timelinePlane {
+    width: 24px;
+    height: 24px;
+    font-size: var(--fs-16);
+  }
+
+  .stepContent {
+    min-height: 125px;
+    padding-top: 4px;
+  }
+
+  .stepDetails {
+    display: block;
+  }
+
+  .stepDetails h3 {
+    margin-bottom: 7px;
+    font-size: var(--fs-20);
+    line-height: var(--lh-28);
+  }
+
+  .stepDetails p {
+    font-size: var(--fs-12);
+    line-height: var(--lh-18);
+  }
+
+  .stepDivider {
+    margin-top: 12px;
+  }
+}
