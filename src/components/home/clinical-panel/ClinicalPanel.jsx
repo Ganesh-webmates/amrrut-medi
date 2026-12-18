@@ -1,11 +1,7 @@
-import React, { useEffect, useRef } from "react";
+import React from "react";
 import Image from "next/image";
 import styles from "./ClinicalPanel.module.css";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
 import doctorImage from "@/src/assets/images/doctors/dr-dhananjay-parab.jpg";
-
-gsap.registerPlugin(ScrollTrigger);
 
 const doctors = [
   {
@@ -38,30 +34,8 @@ const doctors = [
 ];
 
 const ClinicalPanel = () => {
-  const sectionRef = useRef(null);
-
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.from(".clinicalAnim", {
-        y: 60,
-        opacity: 0,
-        duration: 1.2,
-        stagger: 0.2,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top 75%",
-          toggleActions: "play none none none",
-        },
-      });
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, []);
-
   return (
     <section
-      ref={sectionRef}
       className={styles.clinicalSection}
       id="clinical-panel"
     >
@@ -69,7 +43,7 @@ const ClinicalPanel = () => {
         {/* SECTION HEADING */}
         <div className={styles.sectionHeader}>
           <span className="section-title clinicalAnim" data-intro>
-            <span></span> Our Medical dsssSpecialities
+            <span></span> Our Medical Specialities
           </span>
           <h2 className="title clinicalAnim">
             Meet The Amrrut Medi Mumbai Clinical Panel

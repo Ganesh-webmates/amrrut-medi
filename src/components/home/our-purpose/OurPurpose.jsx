@@ -1,40 +1,14 @@
-import React, { useEffect, useRef } from "react";
+import React from "react";
 import {
   FaUsers,
   FaConciergeBell,
-  FaFileInvoice,
   FaReceipt,
 } from "react-icons/fa";
 import styles from "./OurPurpose.module.css";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
-
-gsap.registerPlugin(ScrollTrigger);
 
 const OurPurpose = () => {
-  const bannerRef = useRef(null);
-
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.from(".contentAnim", {
-        y: 60,
-        opacity: 0,
-        duration: 1.2,
-        stagger: 0.2,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: bannerRef.current,
-          start: "top 75%",
-          toggleActions: "play none none none",
-        },
-      });
-    }, bannerRef);
-
-    return () => ctx.revert();
-  }, []);
-
   return (
-    <section ref={bannerRef} className={styles.purposeSection} id="our-purpose">
+    <section className={styles.purposeSection} id="our-purpose">
       <div className="container">
         {/* SECTION HEADING */}
         <div className={styles.purposeHeader}>
