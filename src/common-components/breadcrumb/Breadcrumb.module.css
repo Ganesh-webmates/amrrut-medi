@@ -1,0 +1,61 @@
+.breadcrumbBanner {
+  position: relative;
+  width: 100%;
+  min-height: 400px;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.breadcrumbOverlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 25, 48, 0.72);
+}
+
+.breadcrumbContent {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  color: #fff;
+  padding: 40px 15px;
+}
+
+.breadcrumbContent h1 {
+  font-size: 36px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 10px;
+}
+
+.breadcrumbList {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 16px;
+  color: #fff;
+}
+
+.breadcrumbList a {
+  color: #fff;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+
+.breadcrumbList a:hover {
+  color: #00a6ff;
+}
+
+.breadcrumbArrow {
+  font-size: 16px;
+  color: #fff;
+}
