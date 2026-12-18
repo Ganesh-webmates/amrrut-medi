@@ -1,0 +1,323 @@
+.contactPageSection {
+  padding-top: 88px;
+  padding-bottom: 88px;
+}
+.contactPageSection.is-tinted {
+  background: linear-gradient(135deg, #f1f6ff, #eaf2ff);
+}
+.contactPage .title {
+  letter-spacing: -0.025em;
+}
+.contactPageActions {
+  margin-top: 28px;
+}
+
+.aboutPageCard {
+  display: block;
+  height: 100%;
+  padding: 32px 28px;
+  background: var(--c-ffffff);
+  border: 1px solid color-mix(in srgb, var(--c-2045B7) 8%, transparent);
+  border-radius: 20px;
+  box-shadow: 0 10px 30px color-mix(in srgb, var(--c-2045B7) 5.5%, transparent);
+  text-decoration: none;
+  transition:
+    transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.4s ease,
+    border-color 0.4s ease,
+    background-color 0.4s ease;
+}
+
+.aboutPageCard:hover .aboutPageIcon {
+  transform: scale(1.06);
+  background: color-mix(in srgb, var(--c-5e9cff) 24%, transparent);
+}
+
+.aboutPageIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 20px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--c-5e9cff) 14%, transparent);
+  color: var(--c-2045B7);
+  transition:
+    transform 0.35s ease,
+    background-color 0.35s ease;
+}
+
+.aboutPageIcon svg {
+  font-size: 28px;
+}
+
+.aboutPageCard:hover {
+  transform: translateY(-6px);
+  background: color-mix(in srgb, var(--c-5e9cff) 10%, var(--c-ffffff));
+  border-color: var(--c-2045B7);
+  box-shadow: 0 18px 42px color-mix(in srgb, var(--c-2045B7) 12%, transparent);
+}
+
+.aboutPageWhoHeading {
+  position: relative;
+  display: flex;
+  min-height: 370px;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  padding: 42px;
+  background: var(--lg-93deg);
+  box-shadow: 0 18px 42px color-mix(in srgb, var(--c-2045B7) 16%, transparent);
+}
+
+.aboutPageWhoHeading,
+.aboutPageWhoContent {
+  height: 100%;
+  border-radius: 24px;
+  transition:
+    transform 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.about-page .section-title {
+  color: var(--c-2045B7);
+  background: color-mix(in srgb, var(--c-5e9cff) 14%, transparent);
+  font-size: 13px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.aboutPageCta {
+  padding-top: 88px;
+  padding-bottom: 88px;
+  /* background: var(--lg-93deg); */
+}
+
+.aboutPageActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.aboutPageOutline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 35px;
+  border-radius: 30px;
+  border: 2px solid var(--c-EDA543);
+  background: transparent;
+  /* color: var(--c-ffffff); */
+  font-size: var(--fs-16);
+  font-weight: var(--fw-Medium);
+  line-height: var(--lh-16);
+  text-decoration: none;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.aboutPageOutline:hover {
+  background: var(--c-EDA543);
+  color: var(--c-0B2B8C);
+  transform: translateY(-2px);
+}
+/* ---------- section ---------- */
+.contactPageSection {
+  position: relative;
+  padding-top: 88px;
+  padding-bottom: 88px;
+}
+.contactPageSection.isTinted {
+  background: linear-gradient(135deg, #f1f6ff, #eaf2ff);
+}
+
+/* ---------- left heading card ---------- */
+.aboutPageWhoHeading,
+.aboutPageWhoContent {
+  height: 100%;
+  border-radius: 24px;
+  transition:
+    transform 0.4s ease,
+    box-shadow 0.4s ease;
+}
+.aboutPageWhoHeading {
+  position: relative;
+  display: flex;
+  min-height: 370px;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  padding: 42px;
+  background: var(--lg-93deg);
+  box-shadow: 0 18px 42px color-mix(in srgb, var(--c-2045B7) 16%, transparent);
+}
+.aboutPageWhoHeading::after {
+  position: absolute;
+  right: -80px;
+  bottom: -140px;
+  width: 280px;
+  height: 280px;
+  border: 1px solid color-mix(in srgb, var(--c-ffffff) 20%, transparent);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 30px color-mix(in srgb, var(--c-ffffff) 6%, transparent),
+    0 0 0 60px color-mix(in srgb, var(--c-ffffff) 4%, transparent);
+  content: "";
+  pointer-events: none;
+}
+.aboutPageWhoHeading > * {
+  position: relative;
+  z-index: 1;
+}
+.aboutPageWhoHeading :global(.section-title) {
+  align-self: flex-start;
+  color: var(--c-ffffff);
+  background: color-mix(in srgb, var(--c-ffffff) 14%, transparent);
+}
+.aboutPageWhoHeading :global(.title) {
+  margin-bottom: 0;
+  color: var(--c-ffffff);
+}
+
+/* ---------- right form card ---------- */
+.aboutPageWhoContent {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 38px;
+  border: 1px solid color-mix(in srgb, var(--c-2045B7) 8%, transparent);
+  background: var(--c-ffffff);
+  box-shadow: 0 12px 32px color-mix(in srgb, var(--c-2045B7) 7%, transparent);
+}
+.aboutPageWhoHeading:hover,
+.aboutPageWhoContent:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 22px 48px color-mix(in srgb, var(--c-2045B7) 14%, transparent);
+}
+
+/* ---------- why-start list ---------- */
+.contactList {
+  margin: 26px 0 0;
+}
+.contactList li {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 13px 0;
+  color: #fff;
+  font-size: var(--fs-16);
+  line-height: var(--lh-16);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  transition: transform 0.3s ease;
+}
+.contactList li:last-child {
+  border-bottom: 0;
+}
+.contactList li:hover {
+  transform: translateX(6px);
+}
+/* react-icons renders <svg>, not <i> */
+.contactList svg {
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  padding: 7px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--c-EDA543);
+}
+
+/* ---------- form (must stay after .aboutPageWhoContent:hover) ---------- */
+.contactForm:hover {
+  transform: none;
+}
+.contactForm :global(.div-title) {
+  margin-bottom: 8px;
+}
+.contactForm :global(.p-content) {
+  margin-bottom: 22px;
+}
+.contactForm :global(.form-label) {
+  margin-bottom: 8px;
+  color: var(--c-202025);
+  font-size: var(--fs-14);
+  font-weight: var(--fw-SemiBold);
+}
+.contactForm :global(.form-control),
+.contactForm :global(.form-select) {
+  min-height: 52px;
+  padding: 12px 16px;
+  border: 1px solid rgba(32, 69, 183, 0.16);
+  border-radius: 14px;
+  background-color: #f7faff;
+  color: var(--c-202025);
+  font-family: var(--font-Manrope);
+  font-size: var(--fs-16);
+  transition:
+    border-color 0.3s ease,
+    background-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+.contactForm textarea:global(.form-control) {
+  min-height: 140px;
+  resize: vertical;
+}
+.contactForm :global(.form-control):hover,
+.contactForm :global(.form-select):hover {
+  border-color: var(--c-3E87FD);
+}
+.contactForm :global(.form-control):focus,
+.contactForm :global(.form-select):focus {
+  border-color: var(--c-3E87FD);
+  background-color: #fff;
+  box-shadow: 0 0 0 4px rgba(94, 156, 255, 0.2);
+}
+.contactFormNote {
+  margin: 20px 0 0;
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 991.98px) {
+  .contactPageSection {
+    padding-top: 68px;
+    padding-bottom: 68px;
+  }
+  .aboutPageWhoHeading {
+    min-height: 280px;
+  }
+}
+@media (max-width: 767.98px) {
+  .contactPageSection {
+    padding-top: 56px;
+    padding-bottom: 56px;
+  }
+  .aboutPageWhoHeading,
+  .aboutPageWhoContent {
+    padding: 28px;
+  }
+  .aboutPageWhoHeading {
+    min-height: 0;
+  }
+}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .aboutPageWhoHeading,
+  .aboutPageWhoContent,
+  .contactList li,
+  .contactForm :global(.form-control),
+  .contactForm :global(.form-select) {
+    transition: none;
+  }
+  .aboutPageWhoHeading:hover,
+  .aboutPageWhoContent:hover,
+  .contactList li:hover {
+    transform: none;
+  }
+}

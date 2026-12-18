@@ -1,4 +1,5 @@
 import React, { useEffect } from "react";
+import { useRouter } from "next/router";
 // Global CSS
 import "bootstrap/dist/css/bootstrap.min.css";
 import "@/src/styles/globals.css";
@@ -9,61 +10,103 @@ import { SplitText } from "gsap/dist/SplitText";
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
+const FADE_UP_SELECTOR = ".contentAnim, .bannerAnim, .whoAnim, .clinicalAnim";
+
+function setupTitleAnims() {
+  const splits = [];
+
+  document.querySelectorAll(".titleAnim").forEach((target) => {
+    const splitElement = new SplitText(target, { type: "words,chars" });
+    const chars = splitElement.chars;
+
+    const tlSplitBurrowing = gsap.timeline({
+      scrollTrigger: {
+        trigger: target,
+        start: "top 80%",
+        end: "top 60%",
+        scrub: 1,
+      },
+    });
+
+    tlSplitBurrowing.from(chars, {
+      duration: 0.5,
+      opacity: 0.01,
+      x: -15,
+      y: 5,
+      ease: "circ.out",
+      stagger: 0.05,
+    });
+
+    splits.push(splitElement);
+  });
+
+  return splits;
+}
+
+function setupFadeUpAnims() {
+  const groups = new Map();
+
+  document.querySelectorAll(FADE_UP_SELECTOR).forEach((element) => {
+    const trigger = element.closest("section") || element;
+    if (!groups.has(trigger)) groups.set(trigger, []);
+    groups.get(trigger).push(element);
+  });
+
+  groups.forEach((elements, trigger) => {
+    gsap.from(elements, {
+      y: 60,
+      opacity: 0,
+      duration: 1.2,
+      stagger: 0.2,
+      ease: "power3.out",
+      scrollTrigger: {
+        trigger,
+        start: "top 75%",
+        toggleActions: "play none none none",
+      },
+    });
+  });
+}
+
+function setupBannerAnims() {
+  const items = document.querySelectorAll(".bannerContent");
+  if (!items.length) return;
+
+  gsap.from(items, {
+    y: 60,
+    opacity: 0,
+    duration: 1.2,
+    stagger: 0.2,
+    ease: "power3.out",
+  });
+}
+
 export default function App({ Component, pageProps }) {
+  const router = useRouter();
+
   useEffect(() => {
     import("bootstrap/dist/js/bootstrap.bundle.min.js");
   }, []);
 
   useEffect(() => {
-    const cleanups = [];
+    let splits = [];
 
-    function setupSplits() {
-      const targets = document.querySelectorAll(".titleAnim");
+    const ctx = gsap.context(() => {
+      splits = setupTitleAnims();
+      setupFadeUpAnims();
+      setupBannerAnims();
+    });
 
-      targets.forEach((target) => {
-        if (target.dataset.splitReady === "true") return;
-        target.dataset.splitReady = "true";
-
-        const splitElement = new SplitText(target, { type: "words,chars" });
-        const chars = splitElement.chars;
-
-        const tlSplitBurrowing = gsap.timeline({
-          scrollTrigger: {
-            trigger: target,
-            start: "top 80%",
-            end: "top 60%",
-            scrub: 1,
-          },
-        });
-
-        tlSplitBurrowing.from(chars, {
-          duration: 0.5,
-          opacity: 0.01,
-          x: -15,
-          y: 5,
-          ease: "circ.out",
-          stagger: 0.05,
-        });
-
-        cleanups.push(() => {
-          tlSplitBurrowing.scrollTrigger?.kill();
-          tlSplitBurrowing.kill();
-          splitElement.revert();
-          delete target.dataset.splitReady;
-        });
-      });
-    }
-
-    ScrollTrigger.addEventListener("refresh", setupSplits);
-    setupSplits();
-    cleanups.push(() =>
-      ScrollTrigger.removeEventListener("refresh", setupSplits),
-    );
+    const refreshId = requestAnimationFrame(() => {
+      ScrollTrigger.refresh();
+    });
 
     return () => {
-      cleanups.forEach((fn) => fn());
+      cancelAnimationFrame(refreshId);
+      ctx.revert();
+      splits.forEach((split) => split.revert());
     };
-  }, []);
+  }, [router.asPath]);
 
   return <Component {...pageProps} />;
 }

@@ -1,31 +1,12 @@
-
-import React, { useEffect, useRef } from "react";
+import React from "react";
 import Link from "next/link";
-import { gsap } from "gsap";
 import styles from "./Banner.module.css";
 
 //deploying stage branch
 
 const Banner = () => {
-  const bannerRef = useRef(null);
-
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.from(".bannerContent", {
-        y: 60,
-        opacity: 0,
-        duration: 1.2,
-        stagger: 0.2,
-        ease: "power3.out",
-      });
-    }, bannerRef);
-
-    return () => ctx.revert();
-  }, []);
-
   return (
     <section
-      ref={bannerRef}
       className={`${styles.heroSection} sitePadding`}
     >
      
