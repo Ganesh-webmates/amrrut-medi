@@ -42,15 +42,15 @@ const Navbar = () => {
 
           {/* Desktop Navigation */}
           <nav className={styles.desktopNav}>
-            <a href="#treatment">Treatment</a>
-            <a href="#about">About Us</a>
-            <a href="#specialists">Specialists</a>
-            <a href="#how-it-works">How its Work</a>
-            <a href="#contact">Contact Us</a>
+            <a href="/treatment">Treatment</a>
+            <a href="/about-us">About Us</a>
+            <a href="/specialists">Specialists</a>
+            <a href="/how-it-works">How its Work</a>
+            <a href="/contact-us">Contact Us</a>
           </nav>
 
           {/* Desktop CTA */}
-          <a href="#contact" className="commonBtn">
+          <a href="/contact-us" className="commonBtn">
             Book a Consultation
           </a>
 
@@ -96,30 +96,30 @@ const Navbar = () => {
 
           {/* Mobile Navigation */}
           <nav className={styles.mobileNav}>
-            <a href="#about" onClick={() => setMenuOpen(false)}>
+            <a href="/about-us" onClick={() => setMenuOpen(false)}>
               About Us
             </a>
 
-            <a href="#treatment" onClick={() => setMenuOpen(false)}>
+            <a href="/treatment" onClick={() => setMenuOpen(false)}>
               Treatment
             </a>
 
-            <a href="#specialists" onClick={() => setMenuOpen(false)}>
+            <a href="/specialists" onClick={() => setMenuOpen(false)}>
               Specialists
             </a>
 
-            <a href="#how-it-works" onClick={() => setMenuOpen(false)}>
+            <a href="/how-it-works" onClick={() => setMenuOpen(false)}>
               How its Work
             </a>
 
-            <a href="#contact" onClick={() => setMenuOpen(false)}>
+            <a href="/contact-us" onClick={() => setMenuOpen(false)}>
               Contact Us
             </a>
           </nav>
 
           {/* Mobile CTA */}
           <a
-            href="#contact"
+            href="/contact-us"
             className={styles.mobileCTA}
             onClick={() => setMenuOpen(false)}
           >

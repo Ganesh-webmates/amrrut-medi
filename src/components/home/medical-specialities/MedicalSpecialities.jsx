@@ -238,7 +238,7 @@ export default function MedicalSpecialities() {
             <div className={styles.leftContent}>
               <span className="section-title" data-intro>
                 <span></span>
-                Our Medical Specialitiessssssssss
+                Our Medical Specialities
               </span>
 
               <h2

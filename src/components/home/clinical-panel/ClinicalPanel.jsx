@@ -69,7 +69,7 @@ const ClinicalPanel = () => {
         {/* SECTION HEADING */}
         <div className={styles.sectionHeader}>
           <span className="section-title clinicalAnim" data-intro>
-            <span></span> Our Medical dsssSpecialities
+            <span></span> Our Medical Specialities
           </span>
           <h2 className="title clinicalAnim">
             Meet The Amrrut Medi Mumbai Clinical Panel
