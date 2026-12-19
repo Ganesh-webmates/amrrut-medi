@@ -1,4 +1,3 @@
-
 /* =====================================
    MAIN SECTION
 ===================================== */
@@ -40,17 +39,17 @@
 }
 
 .formContent :global(.section-title) {
-background: #dce8ff;
+  background: #dce8ff;
   color: var(--c-2045B7);
 }
 /* =====================================
    HEADING
 ===================================== */
 
-.formContent h2  {
+.formContent h2 {
   margin: 0 0 25px;
   color: var(--c-202025);
- font-family: var(--font-Oswald);
+  font-family: var(--font-Oswald);
   font-size: var(--fs-50);
   line-height: var(--lh-50);
 }
@@ -68,12 +67,14 @@ background: #dce8ff;
   border-radius: 10px;
   outline: none;
   background: #f4f4f4;
-  color: #5E6166;
+  color: #5e6166;
   font-family: var(--font-Manrope);
   font-size: var(--fs-16);
   font-weight: var(--fw-Regular);
   line-height: var(--lh-16);
-  transition: border-color 0.3s ease, background 0.3s ease;
+  transition:
+    border-color 0.3s ease,
+    background 0.3s ease;
 }
 
 .formControl::placeholder,
@@ -210,7 +211,7 @@ background: #dce8ff;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 56px;
+  min-height: 48px;
   padding: 12px 30px;
   border-radius: 50px;
   background: #b6d1fa;

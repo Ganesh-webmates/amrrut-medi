@@ -253,7 +253,7 @@ export default function MedicalSpecialities() {
 
               <a href="#specialities-list" className="commonBtn " data-intro>
                 Explore Our Specialities
-                <FaArrowRight aria-hidden="true" />
+                {/* <FaArrowRight aria-hidden="true" /> */}
               </a>
             </div>
           </div>
