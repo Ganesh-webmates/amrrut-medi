@@ -6,7 +6,7 @@ import styles from "@/src/components/about-us/about-medi/AboutMedi.module.css";
 const AboutPurpose = () => {
   return (
     <>
-      <section
+      {/* <section
         className={`${styles.aboutPagePurpose}`}
         aria-labelledby="about-purpose-title"
       >
@@ -46,10 +46,10 @@ const AboutPurpose = () => {
             </div>
           </div>
         </div>
-      </section>
+      </section> */}
 
       <section
-        className={`${styles.aboutPageDifference}`}
+        className={`${styles.aboutPageDifference} mt-5`}
         aria-labelledby="about-difference-title"
       >
         <div className="container">

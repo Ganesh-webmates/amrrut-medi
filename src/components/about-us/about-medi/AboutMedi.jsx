@@ -58,7 +58,7 @@ const AboutMedi = () => {
         </div>
       </section>
 
-      <section
+      {/* <section
         className={`${styles.aboutPageWho}`}
         aria-labelledby="about-who-title"
       >
@@ -105,7 +105,7 @@ const AboutMedi = () => {
             </div>
           </div>
         </div>
-      </section>
+      </section> */}
     </>
   );
 };

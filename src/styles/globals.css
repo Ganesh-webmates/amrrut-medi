@@ -200,7 +200,7 @@ p {
   font-size: var(--fs-80);
   line-height: var(--lh-80);
   color: var(--c-202025);
-  font-weight: var(--fw-Medium);
+  font-weight: var(--fw-Regular);
   font-family: var(--font-Oswald);
   margin-bottom: 10px;
   position: relative;
@@ -210,7 +210,7 @@ p {
   line-height: var(--lh-48);
   color: var(--c-2045B7);
   margin-bottom: 10px;
-  font-weight: var(--fw-Medium);
+  font-weight: var(--fw-Regular);
   font-family: var(--font-Oswald);
   position: relative;
 }
@@ -221,7 +221,7 @@ p {
   font-size: var(--fs-42);
   line-height: var(--lh-42);
   color: var(--c-202025);
-  font-weight: var(--fw-Medium);
+  font-weight: var(--fw-Regular);
   font-family: var(--font-Oswald);
   margin-bottom: 10px;
   position: relative;
@@ -230,7 +230,7 @@ p {
   font-size: var(--fs-32);
   line-height: var(--lh-32);
   color: var(--c-202025);
-  font-weight: var(--fw-Medium);
+  font-weight: var(--fw-Regular);
   font-family: var(--font-Oswald);
   margin-bottom: 10px;
 }
@@ -296,7 +296,7 @@ p {
 /* COMMON BUTTON */
 
 .commonBtn {
-  min-height: 56px;
+  min-height: 48px;
   padding: 0 32px;
   display: inline-flex;
   align-items: center;
