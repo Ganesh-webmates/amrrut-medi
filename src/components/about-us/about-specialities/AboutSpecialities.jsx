@@ -10,12 +10,17 @@ import {
   FaTooth,
   FaUserCheck,
 } from "react-icons/fa";
-import { FaShieldHalved } from "react-icons/fa6";
+import {
+  FaCircleCheck,
+  FaEarthEurope,
+  FaShieldHalved,
+  FaUserDoctor,
+} from "react-icons/fa6";
 
 const AboutSpecialities = () => {
   return (
     <>
-      <section
+      {/* <section
         className={`${styles.aboutPageSpecialities}`}
         aria-labelledby="about-specialities-title"
       >
@@ -41,11 +46,13 @@ const AboutSpecialities = () => {
                 <span className={`${styles.aboutPageIcon}`} aria-hidden="true">
                   <FaBone size={21} />
                 </span>
-                <h3 className="div-title">Orthopaedics – Knee Replacement</h3>
+                <h3 className="div-title">Dr. Dhananjay Parab</h3>
+                <span className={`${styles.aboutDoctorContent} contentAnim`}>
+                  MBBS, DNB Ortho, Joint Fellowship
+                </span>
                 <p className="p-content contentAnim">
-                  Assistance in accessing specialist consultations and treatment
-                  coordination for single and bilateral knee replacement
-                  procedures.
+                  Specialising in knee and hip surgeries, with over 5,000
+                  successful cases.
                 </p>
               </article>
             </div>
@@ -56,10 +63,13 @@ const AboutSpecialities = () => {
                 <span className={`${styles.aboutPageIcon}`} aria-hidden="true">
                   <FaEye size={21} />
                 </span>
-                <h3 className="div-title">Ophthalmology – Eye Care</h3>
+                <h3 className="div-title">Dr. Saumil Sheth</h3>
+                <span className={`${styles.aboutDoctorContent} contentAnim`}>
+                  MS, DNB, FRCS, FICO
+                </span>
                 <p className="p-content contentAnim">
-                  Connecting patients with specialists for cataract treatment,
-                  vision correction and other suitable eye care procedures.
+                  Over 25 years of expertise in implant and cosmetic dentistry,
+                  delivering advanced dental care.
                 </p>
               </article>
             </div>
@@ -70,11 +80,118 @@ const AboutSpecialities = () => {
                 <span className={`${styles.aboutPageIcon}`} aria-hidden="true">
                   <FaTooth size={21} />
                 </span>
-                <h3 className="div-title">Dentistry – Advanced Dental Care</h3>
+                <h3 className="div-title">Dr. Namrata Shah</h3>
+                <span className={`${styles.aboutDoctorContent} contentAnim`}>
+                  Implant & cosmetic dentistry leader
+                </span>
                 <p className="p-content contentAnim">
-                  Facilitating access to dental specialists for implants,
-                  restorative dentistry and other suitable dental treatments.
+                  Over 21 years of expertise in implant and cosmetic dentistry,
+                  with a 99% patient satisfaction rate.
                 </p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section> */}
+
+      <section
+        className={`${styles.aboutPagePartnership}`}
+        aria-labelledby="about-partnership-title"
+      >
+        <div className="container">
+          <div className="row justify-content-center">
+            <div className="col-12 col-lg-8 text-center mb-5">
+              <span className="section-title">
+                <span></span> MUTUAL PARTNERSHIP FRAMEWORK
+              </span>
+              <h2 className="title" id="about-partnership-title">
+                Clear Division <span>of Responsibilities.</span>
+              </h2>
+            </div>
+          </div>
+          <div className="row g-4">
+            <div className="col-12 col-lg-6">
+              <article
+                className={`${styles.aboutPageCard} ${styles.aboutPagePartnerCard}`}
+              >
+                <span className={`${styles.aboutPageIcon}`} aria-hidden="true">
+                  <FaEarthEurope size={21} />
+                </span>
+                <h3 className="div-title">
+                  Amrrut Med Pvt Ltd <span>(UK &amp; Ground)</span>
+                </h3>
+                <ul className={`${styles.aboutPagePartnerList}`}>
+                  <li>
+                    <FaCircleCheck aria-hidden="true" />
+                    <span>
+                      <strong>UK Outreach:</strong> Home visits and scan
+                      collection
+                    </span>
+                  </li>
+                  <li>
+                    <FaCircleCheck aria-hidden="true" />
+                    <span>
+                      <strong>Travel &amp; Visas:</strong> Visa guidance,
+                      flights, hotels
+                    </span>
+                  </li>
+                  <li>
+                    <FaCircleCheck aria-hidden="true" />
+                    <span>
+                      <strong>Mumbai Escort:</strong> Dedicated English-speaking
+                      companion
+                    </span>
+                  </li>
+                  <li>
+                    <FaCircleCheck aria-hidden="true" />
+                    <span>
+                      <strong>UK Follow-Up:</strong> Post-return GP and physio
+                      care
+                    </span>
+                  </li>
+                </ul>
+              </article>
+            </div>
+            <div className="col-12 col-lg-6">
+              <article
+                className={`${styles.aboutPageCard} ${styles.aboutPagePartnerCard} ${styles.isClinical}`}
+              >
+                <span className={`${styles.aboutPageIcon}`} aria-hidden="true">
+                  <FaUserDoctor size={21} />
+                </span>
+                <h3 className="div-title">
+                  Mumbai Clinical Partners <span>(Clinical Care)</span>
+                </h3>
+                <ul className={`${styles.aboutPagePartnerList}`}>
+                  <li>
+                    <FaCircleCheck aria-hidden="true" />
+                    <span>
+                      <strong>48-Hour Review:</strong> Video consult and visa
+                      letter
+                    </span>
+                  </li>
+                  <li>
+                    <FaCircleCheck aria-hidden="true" />
+                    <span>
+                      <strong>Fixed Quotes:</strong> Transparent all-inclusive
+                      pricing
+                    </span>
+                  </li>
+                  <li>
+                    <FaCircleCheck aria-hidden="true" />
+                    <span>
+                      <strong>VIP Scheduling:</strong> Zero-wait clinic and OT
+                      slots
+                    </span>
+                  </li>
+                  <li>
+                    <FaCircleCheck aria-hidden="true" />
+                    <span>
+                      <strong>Discharge Pack:</strong> Notes, implant ID,
+                      fit-to-fly
+                    </span>
+                  </li>
+                </ul>
               </article>
             </div>
           </div>
@@ -148,7 +265,10 @@ const AboutSpecialities = () => {
               <span className="section-title contentAnim">
                 <span></span> OUR VALUES
               </span>
-              <h2 className="title contentAnim titleAnim" id="about-values-title">
+              <h2
+                className="title contentAnim titleAnim"
+                id="about-values-title"
+              >
                 The Principles Behind <br /> <span>Every Patient Journey.</span>
               </h2>
             </div>

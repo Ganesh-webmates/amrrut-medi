@@ -5,6 +5,7 @@
 .aboutPagePurpose,
 .aboutPageDifference,
 .aboutPageSpecialities,
+.aboutPagePartnership,
 .aboutPageMission,
 .aboutPageValues,
 .aboutPageCta {
@@ -86,6 +87,7 @@
 .aboutPagePurpose,
 .aboutPageDifference,
 .aboutPageSpecialities,
+.aboutPagePartnership,
 .aboutPageMission,
 .aboutPageValues {
   padding-top: 88px;
@@ -99,6 +101,7 @@
 .aboutPagePurpose :global(.title),
 .aboutPageDifference :global(.title),
 .aboutPageSpecialities :global(.title),
+.aboutPagePartnership :global(.title),
 .aboutPageMission :global(.div-title),
 .aboutPageValues :global(.title),
 .aboutPageCta :global(.title) {
@@ -110,6 +113,7 @@
 .aboutPagePurpose :global(.section-title),
 .aboutPageDifference :global(.section-title),
 .aboutPageSpecialities :global(.section-title),
+.aboutPagePartnership :global(.section-title),
 .aboutPageMission :global(.section-title),
 .aboutPageValues :global(.section-title),
 .aboutPageCta :global(.section-title) {
@@ -308,8 +312,67 @@
   font-weight: var(--fw-Bold);
 }
 .aboutPageSpecialityCard,
-.aboutPageValueCard {
+.aboutPageValueCard,
+.aboutPagePartnerCard {
   min-height: 100%;
+}
+.aboutPagePartnerCard {
+  padding: 36px 32px;
+}
+.aboutPagePartnerCard :global(.div-title) {
+  margin-bottom: 22px;
+  font-size: var(--fs-28);
+  line-height: var(--lh-28);
+}
+.aboutPagePartnerCard :global(.div-title) span {
+  color: var(--c-2045B7);
+  font-family: var(--font-Manrope);
+  font-size: var(--fs-16);
+  font-weight: var(--fw-SemiBold);
+  line-height: var(--lh-16);
+}
+.aboutPagePartnerCard.isClinical {
+  background: linear-gradient(
+    180deg,
+    var(--c-ffffff) 0%,
+    color-mix(in srgb, var(--c-5e9cff) 10%, var(--c-ffffff)) 100%
+  );
+  border-top: 3px solid var(--c-3E87FD);
+}
+.aboutPagePartnerList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+}
+.aboutPagePartnerList li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--c-5e9cff) 8%, var(--c-ffffff));
+  color: var(--c-5E6166);
+  font-size: var(--fs-16);
+  line-height: var(--lh-16);
+  transition:
+    transform 0.3s ease,
+    background-color 0.3s ease;
+}
+.aboutPagePartnerList li:hover {
+  background: color-mix(in srgb, var(--c-5e9cff) 16%, var(--c-ffffff));
+  transform: translateX(4px);
+}
+.aboutPagePartnerList svg {
+  flex: 0 0 auto;
+  margin-top: 4px;
+  color: var(--c-2045B7);
+  font-size: 16px;
+}
+.aboutPagePartnerList strong {
+  color: var(--c-0B2B8C);
+  font-weight: var(--fw-SemiBold);
 }
 .aboutPageMissionCard {
   position: relative;
@@ -460,3 +523,40 @@
   color: var(--c-0B2B8C);
   transform: translateY(-2px);
 }
+
+
+.aboutDoctorContent {
+  font-size: var(--fs-18);
+  line-height: var(--lh-14);
+  font-weight: 700;
+  color: #0b2b8cce;
+}
+
+@media (max-width: 991.98px) {
+  .aboutPagePartnership {
+    padding-top: 68px;
+    padding-bottom: 68px;
+  }
+}
+@media (max-width: 767.98px) {
+  .aboutPagePartnership {
+    padding-top: 56px;
+    padding-bottom: 56px;
+  }
+  .aboutPagePartnerCard {
+    padding: 28px 22px;
+  }
+  .aboutPagePartnerCard :global(.div-title) span {
+    display: block;
+    margin-top: 4px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aboutPagePartnerList li {
+    transition: none;
+  }
+  .aboutPagePartnerList li:hover {
+    transform: none;
+  }
+}
+

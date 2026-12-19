@@ -32,7 +32,7 @@ const OurPurpose = () => {
               </div>
 
               <h3 className="contentAnim">
-                Patient Outreach &amp; Pre-Screening
+              Zero Acquisition Cost
               </h3>
 
               <p className="contentAnim">

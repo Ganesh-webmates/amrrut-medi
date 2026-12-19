@@ -1,0 +1,448 @@
+.treatmentSection {
+  padding-top: 88px;
+  padding-bottom: 88px;
+}
+.treatmentPage :global(.title) {
+  letter-spacing: -0.025em;
+}
+.treatmentPage .aboutPageSpecialityCard {
+  min-height: 100%;
+}
+.treatmentPage .aboutPageSpecialityCard :global(.div-title) {
+  font-size: var(--fs-28);
+  line-height: var(--lh-28);
+}
+
+/* hero */
+.treatmentHero {
+  height: auto;
+  min-height: 480px;
+  padding: 90px 0 130px;
+  display: flex;
+  align-items: center;
+}
+.treatmentHero :global(.banner-media)::after {
+  background: linear-gradient(
+    90deg,
+    rgba(14, 31, 81, 0.92),
+    rgba(32, 69, 183, 0.45)
+  );
+}
+.treatmentHeroContent {
+  position: relative;
+  z-index: 1;
+}
+.treatmentHero :global(.title),
+.treatmentHero p {
+  color: #fff;
+}
+.treatmentHero p {
+  max-width: 640px;
+  opacity: 0.88;
+}
+.treatmentHero :global(.section-title) {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.14);
+}
+.treatmentHero :global(.banner-slider-inner) {
+  z-index: 2;
+}
+.treatmentActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-top: 28px;
+}
+
+/* listing cards */
+.treatmentCard {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--c-ffffff);
+  border: 1px solid rgba(32, 69, 183, 0.08);
+  border-radius: 24px;
+  box-shadow: 0 10px 30px rgba(32, 69, 183, 0.055);
+  transition:
+    transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.4s ease,
+    border-color 0.4s ease;
+}
+.treatmentCard:hover {
+  transform: translateY(-8px);
+  border-color: var(--c-3E87FD);
+  box-shadow: 0 22px 48px rgba(32, 69, 183, 0.14);
+}
+.treatmentCardMedia {
+  position: relative;
+  height: 300px;
+  border-radius: 0;
+}
+.treatmentCardMedia img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.treatmentCardNumber {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  padding: 6px 14px;
+  border-radius: 30px;
+  background: rgba(14, 31, 81, 0.6);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  font-family: var(--font-Oswald);
+  font-size: var(--fs-14);
+  letter-spacing: 0.08em;
+}
+.treatmentCardBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0 28px 30px;
+}
+.aboutPageIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 20px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--c-5e9cff) 14%, transparent);
+  color: var(--c-2045B7);
+  transition:
+    transform 0.35s ease,
+    background-color 0.35s ease;
+}
+.treatmentCardIcon {
+  position: relative;
+  z-index: 2;
+  width: 56px;
+  height: 56px;
+  margin-top: -28px;
+  border: 4px solid #fff;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--c-5e9cff) 10%, var(--c-ffffff));
+  box-shadow: 0 8px 20px rgba(32, 69, 183, 0.14);
+  transition:
+    transform 0.35s ease,
+    background-color 0.35s ease;
+}
+
+.treatmentCard:hover .treatmentCardIcon {
+  transform: scale(1.08) rotate(-4deg);
+  background: #fff;
+}
+.treatmentCard :global(.div-title) {
+  font-size: var(--fs-28);
+  line-height: var(--lh-28);
+  color: var(--c-0B2B8C);
+}
+.treatmentTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 6px 0 26px;
+}
+.treatmentTags li {
+  padding: 6px 14px;
+  border-radius: 30px;
+  background: rgba(94, 156, 255, 0.14);
+  color: var(--c-2045B7);
+  font-size: var(--fs-14);
+  line-height: 1.3;
+  font-weight: var(--fw-SemiBold);
+}
+.treatmentCardBody :global(.commonBtn) {
+  margin-top: auto;
+}
+
+/* closing CTA: */
+.treatmentPage .aboutPageCta {
+  background: linear-gradient(135deg, #0e1f51, #0b2b8c);
+}
+
+/* details: quick facts overlapping the hero */
+.treatmentFacts {
+  position: relative;
+  z-index: 3;
+  margin-top: -70px;
+}
+.treatmentFactsCard {
+  padding: 24px 14px;
+  background: #fff;
+  border: 1px solid rgba(32, 69, 183, 0.08);
+  border-radius: 24px;
+  box-shadow: 0 18px 42px rgba(32, 69, 183, 0.12);
+}
+.treatmentFact {
+  display: flex;
+  height: 100%;
+  align-items: center;
+  gap: 14px;
+  padding: 4px 14px;
+}
+.treatmentFact .aboutPageIcon {
+  flex: 0 0 48px;
+  margin: 0;
+}
+.treatmentFact small {
+  display: block;
+  color: var(--c-6B7280);
+  font-size: var(--fs-12);
+  line-height: var(--lh-12);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.treatmentFact strong {
+  display: block;
+  color: var(--c-202025);
+  font-size: var(--fs-16);
+  line-height: var(--lh-16);
+}
+
+/* details: content blocks */
+.treatmentBlock + .treatmentBlock {
+  margin-top: 72px;
+}
+.treatmentBlock .aboutPageMedia {
+  height: 450px;
+  margin-bottom: 28px;
+}
+
+/* details: journey steps */
+.treatmentSteps {
+  counter-reset: step;
+  margin-top: 28px;
+}
+.treatmentSteps li {
+  position: relative;
+  padding: 0 0 30px 68px;
+}
+.treatmentSteps li::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  display: flex;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--lg-93deg);
+  box-shadow: 0 8px 18px rgba(32, 69, 183, 0.2);
+  color: #fff;
+  font-size: var(--fs-14);
+  font-weight: var(--fw-Bold);
+  content: counter(step);
+  counter-increment: step;
+}
+.treatmentSteps li::after {
+  position: absolute;
+  top: 44px;
+  bottom: 0;
+  left: 21px;
+  width: 2px;
+  background: rgba(32, 69, 183, 0.14);
+  content: "";
+}
+.treatmentSteps li:last-child {
+  padding-bottom: 0;
+}
+.treatmentSteps li:last-child::after {
+  display: none;
+}
+.treatmentSteps :global(.div-sub-title) {
+  margin-bottom: 6px;
+  font-size: var(--fs-24);
+  line-height: var(--lh-24);
+  color: var(--c-0B2B8C);
+}
+.treatmentSteps p {
+  margin-bottom: 0;
+}
+
+/* details: sticky enquiry sidebar */
+.treatmentEnquiryModal :global(.modal-content) {
+  border: 0;
+  border-radius: 24px;
+  box-shadow: 0 24px 70px color-mix(in srgb, var(--c-0B2B8C) 18%, transparent);
+}
+.treatmentEnquiryModal :global(.modal-header) {
+  align-items: flex-start;
+  padding: 32px 32px 0;
+  border-bottom: 0;
+}
+.treatmentEnquiryModal :global(.modal-title) {
+  margin: 14px 0 8px;
+}
+.treatmentEnquiryModal :global(.modal-body) {
+  padding: 24px 32px 32px;
+}
+.treatmentAside {
+  position: sticky;
+  top: 24px;
+  padding: 34px 30px;
+  overflow: hidden;
+  border-radius: 24px;
+  background: linear-gradient(160deg, #0e1f51, #0b2b8c);
+  box-shadow: 0 18px 42px rgba(11, 43, 140, 0.18);
+}
+.treatmentAside :global(.section-title) {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.14);
+}
+.treatmentAside :global(.div-title) {
+  color: #fff;
+}
+.treatmentAside :global(.p-content) {
+  color: rgba(255, 255, 255, 0.82);
+}
+.treatmentAsideContact {
+  margin: 18px 0 22px;
+}
+.treatmentAsideContact a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+  color: #fff;
+  font-size: var(--fs-16);
+  line-height: var(--lh-16);
+  word-break: break-word;
+}
+.treatmentAsideContact a:hover {
+  color: var(--c-EDA543);
+}
+.treatmentAsideContact i,
+.treatmentAsideContact svg {
+  display: inline-flex;
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--c-EDA543);
+  font-size: 14px;
+}
+.treatmentAsideHeading {
+  margin: 32px 0 10px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  color: #fff;
+  font-family: var(--font-Oswald);
+  font-size: var(--fs-20);
+  line-height: var(--lh-20);
+  font-weight: var(--fw-Medium);
+}
+.treatmentAsideLinks li + li {
+  margin-top: 8px;
+}
+.treatmentAsideLinks a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-size: var(--fs-14);
+  line-height: var(--lh-14);
+  font-weight: var(--fw-Medium);
+}
+.treatmentAsideLinks a:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  transform: translateX(4px);
+}
+
+.aboutPageOutline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 35px;
+  border-radius: 30px;
+  border: 2px solid var(--c-EDA543);
+  background: transparent;
+  /* color: var(--c-ffffff); */
+  font-size: var(--fs-16);
+  font-weight: var(--fw-Medium);
+  line-height: var(--lh-16);
+  text-decoration: none;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+.aboutPageOutline:hover {
+  background: var(--c-EDA543);
+  color: var(--c-0B2B8C);
+  transform: translateY(-2px);
+}
+
+.aboutPageActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 28px;
+}
+@media (max-width: 991.98px) {
+  .treatmentSection {
+    padding-top: 68px;
+    padding-bottom: 68px;
+  }
+  .treatmentAside {
+    position: static;
+  }
+}
+@media (max-width: 767.98px) {
+  .treatmentSection {
+    padding-top: 56px;
+    padding-bottom: 56px;
+  }
+  .treatmentHero {
+    min-height: 0;
+    padding: 60px 0 100px;
+  }
+  .treatmentCardMedia {
+    height: 220px;
+  }
+  .treatmentBlock .aboutPageMedia {
+    height: 320px;
+  }
+  .treatmentBlock + .treatmentBlock {
+    margin-top: 56px;
+  }
+  .treatmentFact {
+    padding: 4px 6px;
+  }
+  .treatmentEnquiryModal :global(.modal-header) {
+    padding: 24px 22px 0;
+  }
+  .treatmentEnquiryModal :global(.modal-body) {
+    padding: 20px 22px 24px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .treatmentCard,
+  .treatmentCardIcon {
+    transition: none;
+  }
+  .treatmentCard:hover,
+  .treatmentCard:hover .treatmentCardIcon,
+  .treatmentAsideLinks a:hover {
+    transform: none;
+  }
+}
