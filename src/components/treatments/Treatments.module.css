@@ -16,12 +16,27 @@
 /* hero */
 .treatmentHero {
   height: auto;
-  min-height: 480px;
+  min-height: 540px;
   padding: 90px 0 130px;
   display: flex;
   align-items: center;
 }
+.treatmentHero :global(.banner-media) {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 0;
+}
+.treatmentHero :global(.banner-media) img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
 .treatmentHero :global(.banner-media)::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  pointer-events: none;
   background: linear-gradient(
     90deg,
     rgba(14, 31, 81, 0.92),
@@ -163,10 +178,6 @@
   margin-top: auto;
 }
 
-/* closing CTA: */
-.treatmentPage .aboutPageCta {
-  background: linear-gradient(135deg, #0e1f51, #0b2b8c);
-}
 
 /* details: quick facts overlapping the hero */
 .treatmentFacts {
@@ -214,6 +225,12 @@
 .treatmentBlock .aboutPageMedia {
   height: 450px;
   margin-bottom: 28px;
+}
+.treatmentBlock .aboutPageMedia img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 /* details: journey steps */
@@ -269,7 +286,6 @@
   margin-bottom: 0;
 }
 
-/* details: sticky enquiry sidebar */
 .treatmentEnquiryModal :global(.modal-content) {
   border: 0;
   border-radius: 24px;
@@ -288,7 +304,7 @@
 }
 .treatmentAside {
   position: sticky;
-  top: 24px;
+  top: 100px;
   padding: 34px 30px;
   overflow: hidden;
   border-radius: 24px;
@@ -323,6 +339,7 @@
 }
 .treatmentAsideContact i,
 .treatmentAsideContact svg {
+  padding: 8px;
   display: inline-flex;
   flex: 0 0 38px;
   width: 38px;

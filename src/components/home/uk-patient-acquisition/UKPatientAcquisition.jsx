@@ -16,6 +16,7 @@ import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
 import styles from "./UKPatientAcquisition.module.css";
 import ukPatientImage from "@/src/assets/images/uk-patient-acquisition.jpg";
 import ukHomeVisitImage from "@/src/assets/images/uk-home-visits.jpg";
+import Link from "next/link";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -223,12 +224,12 @@ export default function UKPatientAcquisition() {
                 </div>
 
                 {/* CTA */}
-                <a
-                  href="#contact"
+                <Link
+                  href="/contact-us"
                   className={`commonBtn ${styles.consultationBtn} acquisitionContentAnim`}
                 >
                   Book a Consultation
-                </a>
+                </Link>
               </div>
             </div>
           </div>

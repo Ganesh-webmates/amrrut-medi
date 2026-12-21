@@ -9,33 +9,23 @@ import styles from "./Footer.module.css";
 const Footer = () => {
   return (
     <footer className={styles.footerSection}>
-
       <div className="container">
         <div className={`row ${styles.footerTop}`}>
-
-          {/* BRAND COLUMN */}
           <div className="col-lg-4 col-md-6 col-12">
             <div className={styles.footerBrand}>
-
               <Link href="/" className={styles.footerLogo}>
-                <Image
-                  src={FooterLogo}
-                  alt="Amrrut Medi Assistance"
-                  priority
-                />
+                <Image src={FooterLogo} alt="Amrrut Medi Assistance" />
               </Link>
 
               <p className={styles.footerDescription}>
-                Connecting UK patients with trusted medical specialists
-                in Mumbai, with personalised support throughout their
-                healthcare journey.
+                Connecting UK patients with trusted medical specialists in
+                Mumbai, with personalised support throughout their healthcare
+                journey.
               </p>
 
-              {/* SOCIAL LINKS */}
               <div className={styles.socialLinks}>
-
                 <Link
-                  href="#"
+                  href="https://wa.me/447721881487"
                   aria-label="WhatsApp"
                   className={styles.socialIcon}
                 >
@@ -57,13 +47,9 @@ const Footer = () => {
                 >
                   <FaInstagram aria-hidden="true" />
                 </Link>
-
               </div>
 
-              <div className={styles.locationText}>
-                UK | MUMBAI, INDIA
-              </div>
-
+              <div className={styles.locationText}>UK | MUMBAI, INDIA</div>
             </div>
           </div>
 
@@ -73,17 +59,28 @@ const Footer = () => {
               <h4 className={styles.footerHeading}>QUICK LINKS</h4>
 
               <ul className={styles.footerLinks}>
-                <li><Link href="/">Home</Link></li>
-                <li><Link href="#about">About Us</Link></li>
-                <li><Link href="#treatment">Treatment</Link></li>
-                <li><Link href="#how-it-works">How its Work</Link></li>
-                <li><Link href="#contact">Contact Us</Link></li>
-                <li><Link href="#faqs">Frequently Asked Questions</Link></li>
+                <li>
+                  <Link href="/">Home</Link>
+                </li>
+                <li>
+                  <Link href="/about-us">About Us</Link>
+                </li>
+                <li>
+                  <Link href="/treatment">Treatment</Link>
+                </li>
+                <li>
+                  <Link href="/how-it-works">How its Work</Link>
+                </li>
+                <li>
+                  <Link href="/contact-us">Contact Us</Link>
+                </li>
+                <li>
+                  <Link href="/faq">Frequently Asked Questions</Link>
+                </li>
               </ul>
             </div>
           </div>
 
-          {/* SPECIALITIES */}
           <div className="col-lg-3 col-md-6 col-12">
             <div className={styles.footerColumn}>
               <h4 className={styles.footerHeading}>OUR SPECIALITIES</h4>
@@ -95,14 +92,10 @@ const Footer = () => {
                   </Link>
                 </li>
                 <li>
-                  <Link href="#ophthalmology">
-                    Ophthalmology
-                  </Link>
+                  <Link href="#ophthalmology">Ophthalmology</Link>
                 </li>
                 <li>
-                  <Link href="#implant-dentistry">
-                    Implant Dentistry
-                  </Link>
+                  <Link href="#implant-dentistry">Implant Dentistry</Link>
                 </li>
               </ul>
             </div>
@@ -118,10 +111,7 @@ const Footer = () => {
                 <span>Founder &amp; Managing Director</span>
               </div>
 
-              <Link
-                href="tel:+447721881487"
-                className={styles.contactItem}
-              >
+              <Link href="tel:+447721881487" className={styles.contactItem}>
                 <FiPhone aria-hidden="true" />
                 <span>+44 7721 881487</span>
               </Link>
@@ -133,16 +123,13 @@ const Footer = () => {
                 <FiMail aria-hidden="true" />
                 <span>info@amrrutmed.com</span>
               </Link>
-
             </div>
           </div>
-
         </div>
 
         {/* FOOTER BOTTOM */}
         <div className={styles.footerBottom}>
           <div className="row align-items-center">
-
             <div className="col-lg-7 col-12">
               <p className={styles.copyright}>
                 © 2026 Amrrut Medi. All Rights Reserved.
@@ -159,10 +146,8 @@ const Footer = () => {
                 <Link href="#compliance">Compliance</Link>
               </div>
             </div>
-
           </div>
         </div>
-
       </div>
     </footer>
   );
