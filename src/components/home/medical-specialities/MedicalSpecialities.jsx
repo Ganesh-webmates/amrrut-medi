@@ -4,7 +4,6 @@ import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-
 import styles from "./MedicalSpecialities.module.css";
 import boneIcon from "@/src/assets/images/icons/bone.png";
 import eyeIcon from "@/src/assets/images/icons/eye.png";
@@ -12,7 +11,6 @@ import toothIcon from "@/src/assets/images/icons/tooth.png";
 import traumaImage from "@/src/assets/images/specialities/trauma-orthopaedics.jpg";
 import ophthalmologyImage from "@/src/assets/images/specialities/ophthalmology.jpg";
 import dentistryImage from "@/src/assets/images/specialities/implant-dentistry.jpg";
-import Link from "next/link";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
