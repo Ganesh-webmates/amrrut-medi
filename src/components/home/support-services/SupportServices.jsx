@@ -1,7 +1,30 @@
 
 import React from "react";
-import { FaShieldAlt, FaPlane, FaUserMd,} from "react-icons/fa";
+import {
+  FaShieldAlt,
+  FaPlane,
+  FaUserMd,
+} from "react-icons/fa";
+
 import styles from "./SupportServices.module.css";
+
+const supportServices = [
+  {
+    id: 1,
+    icon: FaShieldAlt,
+    title: "UK-to-Mumbai Consultation Support",
+  },
+  {
+    id: 2,
+    icon: FaPlane,
+    title: "Personal Travel Assistance",
+  },
+  {
+    id: 3,
+    icon: FaUserMd,
+    title: "Dedicated Medical Care Support",
+  },
+];
 
 const SupportServices = () => {
   return (
@@ -9,35 +32,24 @@ const SupportServices = () => {
       <div className="container">
         <div className="grid d-flex justify-content-between supportGrid">
 
-          {/* ITEM 1 */}
-            <div className={`${styles.supportItem} supportItem`}>
-              <div className={`${styles.supportIcon} supportIcon`}>
-                <FaShieldAlt aria-hidden="true" />
-              </div>
-              <h3 className="div-text">
-                UK-to-Mumbai Consultation Support
-              </h3>
-            </div>
+          {supportServices.map((service) => {
+            const Icon = service.icon;
 
-          {/* ITEM 2 */}
-            <div className={`${styles.supportItem} supportItem`}>
-              <div className={`${styles.supportIcon} supportIcon`}>
-                <FaPlane aria-hidden="true" />
-              </div>
-              <h3 className="div-text">
-                Personal Travel Assistance
-              </h3>
-            </div>
+            return (
+              <div
+                className={`${styles.supportItem} supportItem`}
+                key={service.id}
+              >
+                <div className={`${styles.supportIcon} supportIcon`}>
+                  <Icon aria-hidden="true" />
+                </div>
 
-          {/* ITEM 3 */}
-            <div className={`${styles.supportItem} supportItem`}>
-              <div className={`${styles.supportIcon} supportIcon`}>
-                <FaUserMd aria-hidden="true" />
+                <h3 className="div-text">
+                  {service.title}
+                </h3>
               </div>
-              <h3 className="div-text">
-                Personal Travel Assistance
-              </h3>
-            </div>
+            );
+          })}
 
         </div>
       </div>

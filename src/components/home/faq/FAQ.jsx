@@ -115,7 +115,7 @@ export default function FAQ() {
 
           <div className="col-lg-8 col-md-12">
             <div className={styles.faqRight}>
-              {/* CATEGORY TABS */}
+
               <div className={styles.categoryWrapper}>
                 {categories.map((category) => (
                   <button
@@ -132,7 +132,6 @@ export default function FAQ() {
                 ))}
               </div>
 
-              {/* FAQ ACCORDION */}
               <div className={styles.faqList}>
                 {filteredFAQs.map((item) => {
                   const isOpen = openId === item.id;

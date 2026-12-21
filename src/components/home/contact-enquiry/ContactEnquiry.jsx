@@ -1,10 +1,8 @@
 import { useState } from "react";
 import Image from "next/image";
-import { FaArrowRight } from "react-icons/fa";
 import styles from "./ContactEnquiry.module.css";
 import contactImage from "@/src/assets/images/contact-doctor.png";
 
-// Keep countries outside the component
 const countries = [
   { code: "IN", dialCode: "+91", flag: "https://flagcdn.com/w40/in.png" },
   { code: "GB", dialCode: "+44", flag: "https://flagcdn.com/w40/gb.png" },
@@ -65,7 +63,6 @@ export default function ContactEnquiry() {
     <section className={styles.enquirySection} id="contact">
       <div className="container-fluid">
         <div className={styles.enquiryCard}>
-          {/* LEFT FORM CONTENT */}
           <div className={styles.formContent}>
             <span className="section-title" data-intro>
               <span></span> Here when you need clarity
@@ -173,7 +170,6 @@ export default function ContactEnquiry() {
                 </div>
               </div>
 
-              {/* CONSENT */}
               <label className={styles.consentLabel}>
                 <input
                   type="checkbox"
@@ -188,17 +184,14 @@ export default function ContactEnquiry() {
                 </span>
               </label>
 
-              {/* BUTTONS */}
               <div className={styles.buttonGroup}>
                 <button type="submit" className="commonBtn">
                   Contact Our Team
-                  {/* <FaArrowRight aria-hidden="true" /> */}
                 </button>
               </div>
             </form>
           </div>
 
-          {/* RIGHT DOCTOR IMAGE */}
           <div className={styles.doctorPanel}>
             <div className={styles.doctorBackground}></div>
             <Image

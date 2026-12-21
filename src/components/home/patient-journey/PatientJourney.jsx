@@ -57,14 +57,10 @@ export default function PatientJourney() {
 
       const mm = gsap.matchMedia();
 
-      /* =====================================
-         DESKTOP / NORMAL MOTION
-      ===================================== */
 
       mm.add(
         "(prefers-reduced-motion: no-preference)",
         () => {
-          // Initial progress
           gsap.set(progressLine, {
             scaleY: 0,
             transformOrigin: "top center",
@@ -74,7 +70,6 @@ export default function PatientJourney() {
             top: "0%",
           });
 
-          // Progress line fills while scrolling
           gsap.to(progressLine, {
             scaleY: 1,
             ease: "none",
@@ -87,7 +82,6 @@ export default function PatientJourney() {
             },
           });
 
-          // Airplane follows the progress line
           gsap.to(plane, {
             top: "100%",
             ease: "none",
@@ -100,7 +94,6 @@ export default function PatientJourney() {
             },
           });
 
-          // Individual step animations
           steps.forEach((step) => {
             const content = step.querySelector(
               `.${styles.stepContent}`
@@ -142,9 +135,6 @@ export default function PatientJourney() {
         }
       );
 
-      /* =====================================
-         REDUCED MOTION
-      ===================================== */
 
       mm.add("(prefers-reduced-motion: reduce)", () => {
         steps.forEach((step) => {
@@ -173,37 +163,30 @@ export default function PatientJourney() {
     >
       <div className="container">
 
-        {/* SECTION HEADER */}
         <div className={styles.sectionHeader}>
           <span className="section-title" data-intro><span></span>  HIGH-TOUCH UK ONBOARDING</span>
           <h2 className="title">Five Steps. <span> One Personalised Journey.</span></h2>
         </div>
 
-        {/* JOURNEY PANEL */}
         <div className={styles.journeyPanel}>
 
-          {/* VERTICAL TIMELINE */}
           <div className={styles.progressTrack}>
             <div className={styles.progressLine}></div>
 
-            {/* MOVING AIRPLANE */}
             <div className={styles.timelinePlane}>
               <FaPlane aria-hidden="true" />
             </div>
           </div>
 
-          {/* JOURNEY STEPS */}
           {journeySteps.map((step, index) => (
             <div
               className={styles.journeyStep}
               key={step.title}
             >
-              {/* STEP NUMBER */}
               <div className={styles.stepNumber}>
                 {index + 1}
               </div>
 
-              {/* STEP DETAILS */}
               <div className={styles.stepContent}>
                 <div className={styles.stepDetails}>
                   <h3>{step.title}</h3>

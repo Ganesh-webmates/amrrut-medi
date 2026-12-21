@@ -89,6 +89,16 @@
     padding: 50px 0;
 }
 }
+@media (max-width: 1480px) {
+  .patientCareSection {
+    min-height: 950px;
+}
+}
+@media (max-width: 1024px) {
+  .patientCareSection {
+    min-height: 850px;
+}
+}
 @media (max-width: 767px) {
   .patientCareSection {
     min-height: 470px;
