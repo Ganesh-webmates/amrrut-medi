@@ -1,5 +1,3 @@
-"use client";
-
 import { useEffect, useRef } from "react";
 import Image from "next/image";
 import {
@@ -179,7 +177,6 @@ export default function UKPatientAcquisition() {
       <section ref={sectionRef} className={styles.acquisitionSection}>
         <div className="container">
           <div className={styles.acquisitionWrapper}>
-            {/* LEFT IMAGE */}
             <div className={`${styles.imageWrapper} acquisitionImageAnim`}>
               <Image
                 src={ukPatientImage}
@@ -190,10 +187,8 @@ export default function UKPatientAcquisition() {
               />
             </div>
 
-            {/* RIGHT CONTENT PANEL */}
             <div className={styles.contentPanel}>
               <div className={styles.contentInner}>
-                {/* SECTION BADGE */}
                 <span
                   className="section-title acquisitionContentAnim"
                   data-intro
@@ -201,12 +196,10 @@ export default function UKPatientAcquisition() {
                   <span></span> UK Patient Acquisition
                 </span>
 
-                {/* HEADING */}
                 <h2 className={`${styles.heading} acquisitionContentAnim`}>
                   How We Reach &<span>Qualify UK Patients</span>
                 </h2>
 
-                {/* ACQUISITION LIST */}
                 <div className={styles.methodList}>
                   {acquisitionMethods.map((item) => (
                     <div
@@ -242,7 +235,6 @@ export default function UKPatientAcquisition() {
         id="uk-onboarding"
       >
         <div className="container">
-          {/* HEADER */}
           <div className={styles.onboardingHeader}>
             <div className={styles.onboardingTitleBlock}>
               <span className="section-title acquisitionContentAnim" data-intro>
@@ -261,7 +253,6 @@ export default function UKPatientAcquisition() {
           </div>
 
           <div className={styles.onboardingGrid}>
-            {/* VISUAL */}
             <div className={`${styles.onboardingVisual} onboardingImageAnim`}>
               <div className={styles.onboardingImage}>
                 <Image
@@ -274,7 +265,6 @@ export default function UKPatientAcquisition() {
               </div>
             </div>
 
-            {/* TIMELINE */}
             <div className={styles.onboardingContent}>
               <ol className={styles.onboardingList}>
                 {onboardingSteps.map((step) => (

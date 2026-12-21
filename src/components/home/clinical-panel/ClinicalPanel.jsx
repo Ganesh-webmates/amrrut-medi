@@ -1,5 +1,6 @@
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
 import styles from "./ClinicalPanel.module.css";
 import doctorImage from "@/src/assets/images/doctors/dr-dhananjay-parab.jpg";
 
@@ -40,7 +41,6 @@ const ClinicalPanel = () => {
       id="clinical-panel"
     >
       <div className="container">
-        {/* SECTION HEADING */}
         <div className={styles.sectionHeader}>
           <span className="section-title clinicalAnim" data-intro>
             <span></span> Our Medical Specialities
@@ -50,37 +50,38 @@ const ClinicalPanel = () => {
           </h2>
         </div>
 
-        {/* DOCTOR CARDS */}
         <div className="row g-4">
           {doctors.map((doctor) => (
             <div className="col-lg-4 col-md-6 col-12" key={doctor.id}>
-              <article className={`${styles.doctorCard} clinicalAnim`}>
-                <div className={styles.doctorImage}>
-                  <Image
-                    src={doctor.image}
-                    alt={doctor.imageAlt}
-                    fill
-                    className={styles.image}
-                  />
-                </div>
-
-                <div className={styles.doctorInfo}>
-                  <span className="small-text">{doctor.qualification}</span>
-
-                  <h3 className="div-sub-title">{doctor.name}</h3>
-
-                  <p className={`small-text ${styles.speciality}`}>
-                    {doctor.speciality}
-                  </p>
-
-                  <div className={styles.cardDivider}></div>
-
-                  <div className={styles.experience}>
-                    <span className={styles.experienceIcon}></span>
-                    <span>{doctor.experience}</span>
+              <Link href="/specialists/specialist-detail">
+                <article className={`${styles.doctorCard} clinicalAnim`}>
+                  <div className={styles.doctorImage}>
+                    <Image
+                      src={doctor.image}
+                      alt={doctor.imageAlt}
+                      fill
+                      className={styles.image}
+                    />
                   </div>
-                </div>
-              </article>
+
+                  <div className={styles.doctorInfo}>
+                    <span className="small-text">{doctor.qualification}</span>
+
+                    <h3 className="div-sub-title">{doctor.name}</h3>
+
+                    <p className={`small-text ${styles.speciality}`}>
+                      {doctor.speciality}
+                    </p>
+
+                    <div className={styles.cardDivider}></div>
+
+                    <div className={styles.experience}>
+                      <span className={styles.experienceIcon}></span>
+                      <span>{doctor.experience}</span>
+                    </div>
+                  </div>
+                </article>
+              </Link>
             </div>
           ))}
         </div>

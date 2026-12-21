@@ -142,3 +142,8 @@
     width: 65%;
   }
 }
+@media (max-width: 1024px) {
+  .media {
+    width: 80%;
+  }
+}

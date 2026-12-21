@@ -1,7 +1,7 @@
 
 import React from "react";
-import styles from "./PatientCare.module.css";
 import Link from "next/link";
+import styles from "./PatientCare.module.css";
 
 const PatientCare = () => {
   return (

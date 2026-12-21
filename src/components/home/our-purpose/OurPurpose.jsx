@@ -10,7 +10,6 @@ const OurPurpose = () => {
   return (
     <section className={styles.purposeSection} id="our-purpose">
       <div className="container">
-        {/* SECTION HEADING */}
         <div className={styles.purposeHeader}>
           <span className="section-title contentAnim">
             <span></span>Our Purpose
@@ -22,9 +21,7 @@ const OurPurpose = () => {
           </h2>
         </div>
 
-        {/* PURPOSE CARDS */}
         <div className="row g-0">
-          {/* ITEM 1 */}
           <div className="col-lg-4 col-md-4 col-12">
             <div className={styles.purposeCard}>
               <div className={styles.purposeIcon}>
@@ -43,7 +40,6 @@ const OurPurpose = () => {
             </div>
           </div>
 
-          {/* ITEM 2 */}
           <div className="col-lg-4 col-md-4 col-12">
             <div className={styles.purposeCard}>
               <div className={styles.purposeIcon}>
@@ -60,7 +56,6 @@ const OurPurpose = () => {
             </div>
           </div>
 
-          {/* ITEM 3 */}
           <div className="col-lg-4 col-md-4 col-12">
             <div className={styles.purposeCard}>
               <div className={styles.purposeIcon}>

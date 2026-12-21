@@ -21,13 +21,13 @@ const HomeComponents = () => {
       <SupportServices />
       <PatientCare />
       <OurPurpose />
-       <MedicalSpecialities />
-       <ClinicalPanel />
-       <UKPatientAcquisition />
-       <PatientJourney />
-       <UKMumbaiSupport />
-       <FAQ />
-       <ContactEnquiry />
+      <MedicalSpecialities />
+      <ClinicalPanel />
+      <UKPatientAcquisition />
+      <PatientJourney />
+      <UKMumbaiSupport />
+      <FAQ />
+      <ContactEnquiry />
     </Layout>
   );
 };
