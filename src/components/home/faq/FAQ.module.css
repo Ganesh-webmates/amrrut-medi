@@ -177,6 +177,15 @@
   transform: translateX(5px);
 }
 
+@media (max-width: 1024px) {
+  .categoryBtn {
+    min-height: 30px;
+    font-size: var(--fs-18);
+    line-height: var(--lh-18);
+    border-radius: 30px;
+    padding: 2px 8px;
+}
+}
 @media (max-width: 991px) {
   .faqSection {
     padding: 55px 0 75px;
