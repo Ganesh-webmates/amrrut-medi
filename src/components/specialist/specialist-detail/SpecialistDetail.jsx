@@ -92,9 +92,9 @@ export default function SpecialistDetail() {
                   <FaLanguage aria-hidden="true" /> English, Hindi, Marathi,
                   Gujarati
                 </p>
-                <a href="#enquiry" className="commonBtn">
+                <Link href="/contact-us" className="commonBtn">
                   Book Appointment
-                </a>
+                </Link>
               </div>
             </article>
 

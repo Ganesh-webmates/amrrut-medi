@@ -1,5 +1,6 @@
 
 import React from "react";
+import Link from "next/link";
 import styles from "./PatientCare.module.css";
 
 const PatientCare = () => {
@@ -24,9 +25,9 @@ const PatientCare = () => {
             and reassuring.
           </h2>
 
-          <a href="#about" className="commonBtn">
+          <Link href="/about-us" className="commonBtn">
             Discover Amrrut Medi
-          </a>
+          </Link>
         </div>
       </div>
     </section>

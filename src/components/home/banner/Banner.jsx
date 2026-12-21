@@ -2,8 +2,6 @@ import React from "react";
 import Link from "next/link";
 import styles from "./Banner.module.css";
 
-//deploying stage branch
-
 const Banner = () => {
   return (
     <section
@@ -45,11 +43,11 @@ const Banner = () => {
 
           <div className="bannerContent">
             <div className={styles.heroButtons}>
-              <Link href="#treatment" className="commonBtn">
+              <Link href="/treatment" className="commonBtn">
                 Explore treatments
               </Link>
 
-              <Link href="#contact" className={styles.secondaryBtn}>
+              <Link href="/contact-us" className={styles.secondaryBtn}>
                 Talk to Us
               </Link>
             </div>

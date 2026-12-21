@@ -1,12 +1,9 @@
-"use client";
-
 import { useRef } from "react";
 import Image from "next/image";
-import { FaArrowRight } from "react-icons/fa";
+import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-
 import styles from "./MedicalSpecialities.module.css";
 import boneIcon from "@/src/assets/images/icons/bone.png";
 import eyeIcon from "@/src/assets/images/icons/eye.png";
@@ -47,10 +44,8 @@ const specialities = [
   },
 ];
 
-// Card width ratios
 const CARD_WIDTHS = ["100%", "92%", "82%"];
 
-// Spacing between exposed card edges
 const PEEK_X = 0;
 const PEEK_Y = 88;
 const CARD_GAP = 12;
@@ -64,10 +59,6 @@ export default function MedicalSpecialities() {
       const mm = gsap.matchMedia();
       const q = gsap.utils.selector(section);
 
-      /* =========================================
-         DESKTOP: PINNED STACKED CARD ANIMATION
-      ========================================= */
-
       mm.add(
         "(min-width: 992px) and (prefers-reduced-motion: no-preference)",
         () => {
@@ -75,7 +66,6 @@ export default function MedicalSpecialities() {
 
           if (cards.length !== 3) return;
 
-          // Initial card positions and widths
           cards.forEach((card, index) => {
             gsap.set(card, {
               width: CARD_WIDTHS[index],
@@ -89,7 +79,6 @@ export default function MedicalSpecialities() {
             });
           });
 
-          // Intro animation
           gsap.from(q("[data-intro]"), {
             opacity: 1,
             y: 25,
@@ -103,7 +92,6 @@ export default function MedicalSpecialities() {
             },
           });
 
-          // Card deck entrance
           gsap.from(q("[data-deck]"), {
             opacity: 0,
             duration: 0.8,
@@ -115,7 +103,6 @@ export default function MedicalSpecialities() {
             },
           });
 
-          // Scroll-controlled timeline
           const timeline = gsap.timeline({
             scrollTrigger: {
               trigger: section,
@@ -128,13 +115,11 @@ export default function MedicalSpecialities() {
             },
           });
 
-          // Card 2 and Card 3 move upward one by one.
           cards.forEach((card, index) => {
             if (index === 0) return;
 
             const position = index - 1;
 
-            // Incoming card slides up from below.
             timeline.to(
               card,
               {
@@ -146,8 +131,6 @@ export default function MedicalSpecialities() {
               position,
             );
 
-            // Older cards shift slightly left and upward.
-            // Their right edge remains aligned with the deck.
             cards.slice(0, index).forEach((olderCard, oldIndex) => {
               const depth = index - oldIndex;
 
@@ -166,7 +149,6 @@ export default function MedicalSpecialities() {
 
           const topY = -(2 * (PEEK_Y + CARD_GAP));
 
-          // Middle card goes up first
           timeline.to(cards[1], {
             y: topY,
             duration: 0.6,
@@ -187,7 +169,6 @@ export default function MedicalSpecialities() {
         const cards = q("[data-card]");
         const introAndCards = q("[data-intro], [data-card]");
 
-        // Clear desktop pin transforms so cards/images are visible on resize
         gsap.set(cards, {
           clearProps: "all",
         });
@@ -233,7 +214,6 @@ export default function MedicalSpecialities() {
     >
       <div className="container-fluid px-0">
         <div className={`row g-0 ${styles.stage}`}>
-          {/* LEFT CONTENT */}
           <div className={`col-lg-5 col-12 ${styles.left}`}>
             <div className={styles.leftContent}>
               <span className="section-title" data-intro>
@@ -251,14 +231,12 @@ export default function MedicalSpecialities() {
                 One Commitment To Your Wellbeing.
               </h2>
 
-              <a href="#specialities-list" className="commonBtn " data-intro>
+              <Link href="/specialists" className="commonBtn " data-intro>
                 Explore Our Specialities
-                {/* <FaArrowRight aria-hidden="true" /> */}
-              </a>
+              </Link>
             </div>
           </div>
 
-          {/* RIGHT CARD PANEL */}
           <div className={`col-lg-7 col-12 px-0`}>
             <div className={styles.deck} data-deck id="specialities-list">
               {specialities.map((item, index) => (
@@ -272,8 +250,6 @@ export default function MedicalSpecialities() {
                     alt=""
                     aria-hidden="true"
                     className={styles.cardIcon}
-                    width={420}
-                    height={420}
                   />
 
                   <div className={styles.media}>
@@ -281,9 +257,7 @@ export default function MedicalSpecialities() {
                       src={item.image}
                       alt={item.alt}
                       fill
-                      sizes="(max-width: 991px) 90vw, 50vw"
                       className={styles.img}
-                      priority={index === 0}
                     />
                   </div>
 

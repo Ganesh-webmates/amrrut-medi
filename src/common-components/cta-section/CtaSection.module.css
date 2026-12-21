@@ -1,0 +1,65 @@
+.ctaSection {
+  position: relative;
+  padding-top: 88px;
+  padding-bottom: 88px;
+}
+.ctaSection :global(.title) {
+  letter-spacing: -0.025em;
+  margin-left: auto;
+  margin-right: auto;
+}
+.ctaSection :global(.section-title) {
+  color: var(--c-2045B7);
+  background: color-mix(in srgb, var(--c-5e9cff) 14%, transparent);
+  font-size: 13px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.ctaSection :global(.p-content) {
+  max-width: 640px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.ctaActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 28px;
+}
+.ctaOutline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 35px;
+  border-radius: 30px;
+  border: 2px solid var(--c-EDA543);
+  background: transparent;
+  font-size: var(--fs-16);
+  font-weight: var(--fw-Medium);
+  line-height: var(--lh-16);
+  text-decoration: none;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+.ctaOutline:hover {
+  background: var(--c-EDA543);
+  color: var(--c-0B2B8C);
+  transform: translateY(-2px);
+}
+
+@media (max-width: 991.98px) {
+  .ctaSection {
+    padding-top: 68px;
+    padding-bottom: 68px;
+  }
+}
+@media (max-width: 767.98px) {
+  .ctaSection {
+    padding-top: 56px;
+    padding-bottom: 56px;
+  }
+}
