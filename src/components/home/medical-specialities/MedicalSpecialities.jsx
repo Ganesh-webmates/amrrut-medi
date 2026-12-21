@@ -2,7 +2,6 @@
 
 import { useRef } from "react";
 import Image from "next/image";
-import { FaArrowRight } from "react-icons/fa";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -14,6 +13,7 @@ import toothIcon from "@/src/assets/images/icons/tooth.png";
 import traumaImage from "@/src/assets/images/specialities/trauma-orthopaedics.jpg";
 import ophthalmologyImage from "@/src/assets/images/specialities/ophthalmology.jpg";
 import dentistryImage from "@/src/assets/images/specialities/implant-dentistry.jpg";
+import Link from "next/link";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -251,10 +251,10 @@ export default function MedicalSpecialities() {
                 One Commitment To Your Wellbeing.
               </h2>
 
-              <a href="#specialities-list" className="commonBtn " data-intro>
+              <Link href="#specialities-list" className="commonBtn " data-intro>
                 Explore Our Specialities
                 {/* <FaArrowRight aria-hidden="true" /> */}
-              </a>
+              </Link>
             </div>
           </div>
 

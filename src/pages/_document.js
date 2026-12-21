@@ -1,7 +1,7 @@
 import { Html, Head, Main, NextScript } from "next/document";
 export default function Document() {
   return (
-    <Html lang="en">
+    <Html lang="en" data-scroll-behavior="smooth">
       <Head>
         <title>::Amrrut Medical Assistance</title>
         <meta name="description" content="Amrrut Medical Assistance" />

@@ -42,17 +42,17 @@ const Navbar = () => {
 
           {/* Desktop Navigation */}
           <nav className={styles.desktopNav}>
-            <a href="/treatment">Treatment</a>
-            <a href="/about-us">About Us</a>
-            <a href="/specialists">Specialists</a>
-            <a href="/how-it-works">How its Work</a>
-            <a href="/contact-us">Contact Us</a>
+            <Link href="/treatment">Treatment</Link>
+            <Link href="/about-us">About Us</Link>
+            <Link href="/specialists">Specialists</Link>
+            <Link href="/how-it-works">How its Work</Link>
+            <Link href="/contact-us">Contact Us</Link>
           </nav>
 
           {/* Desktop CTA */}
-          <a href="/contact-us" className="commonBtn">
+          <Link href="/contact-us" className="commonBtn">
             Book a Consultation
-          </a>
+          </Link>
 
           {/* Mobile Toggle */}
           <button
@@ -96,35 +96,35 @@ const Navbar = () => {
 
           {/* Mobile Navigation */}
           <nav className={styles.mobileNav}>
-            <a href="/about-us" onClick={() => setMenuOpen(false)}>
+            <Link href="/about-us" onClick={() => setMenuOpen(false)}>
               About Us
-            </a>
+            </Link>
 
-            <a href="/treatment" onClick={() => setMenuOpen(false)}>
+            <Link href="/treatment" onClick={() => setMenuOpen(false)}>
               Treatment
-            </a>
+            </Link>
 
-            <a href="/specialists" onClick={() => setMenuOpen(false)}>
+            <Link href="/specialists" onClick={() => setMenuOpen(false)}>
               Specialists
-            </a>
+            </Link>
 
-            <a href="/how-it-works" onClick={() => setMenuOpen(false)}>
+            <Link href="/how-it-works" onClick={() => setMenuOpen(false)}>
               How its Work
-            </a>
+            </Link>
 
-            <a href="/contact-us" onClick={() => setMenuOpen(false)}>
+            <Link href="/contact-us" onClick={() => setMenuOpen(false)}>
               Contact Us
-            </a>
+            </Link>
           </nav>
 
           {/* Mobile CTA */}
-          <a
+          <Link
             href="/contact-us"
             className={styles.mobileCTA}
             onClick={() => setMenuOpen(false)}
           >
             Book a Consultation
-          </a>
+          </Link>
         </div>
       </div>
     </header>

@@ -17,6 +17,86 @@ import {
   FaUserDoctor,
 } from "react-icons/fa6";
 
+const partners = [
+  {
+    icon: <FaEarthEurope size={21} />,
+    title: "Amrrut Med Pvt Ltd",
+    subtitle: "(UK & Ground)",
+    cardClass: "",
+    points: [
+      { label: "UK Outreach:", text: "Home visits and scan collection" },
+      { label: "Travel & Visas:", text: "Visa guidance, flights, hotels" },
+      { label: "Mumbai Escort:", text: "Dedicated English-speaking companion" },
+      { label: "UK Follow-Up:", text: "Post-return GP and physio care" },
+    ],
+  },
+  {
+    icon: <FaUserDoctor size={21} />,
+    title: "Mumbai Clinical Partners",
+    subtitle: "(Clinical Care)",
+    cardClass: styles.isClinical,
+    points: [
+      { label: "48-Hour Review:", text: "Video consult and visa letter" },
+      { label: "Fixed Quotes:", text: "Transparent all-inclusive pricing" },
+      { label: "VIP Scheduling:", text: "Zero-wait clinic and OT slots" },
+      { label: "Discharge Pack:", text: "Notes, implant ID, fit-to-fly" },
+    ],
+  },
+];
+
+const missions = [
+  {
+    icon: <FaBullseye size={21} />,
+    label: "OUR MISSION",
+    labelClass: "section-title contentAnim",
+    title: (
+      <>
+        Making Specialist <span>Healthcare More Accessible.</span>
+      </>
+    ),
+    text: "To make specialised healthcare more accessible to UK patients by connecting them with appropriate medical expertise in Mumbai and providing thoughtful assistance throughout their treatment journey.",
+    textClass: "p-content mb-0 contentAnim",
+    cardClass: "",
+  },
+  {
+    icon: <FaEye size={21} />,
+    label: "OUR VISION",
+    labelClass: "section-title",
+    title: "A Trusted Bridge to Specialist Healthcare.",
+    text: "To build a trusted bridge between patients and specialist healthcare, where geographical distance does not become a barrier to exploring suitable treatment opportunities.",
+    textClass: "p-content mb-0",
+    cardClass: styles.isDark,
+  },
+];
+
+const values = [
+  {
+    icon: <FaUserCheck size={21} />,
+    title: "Patient First",
+    text: "Every decision begins with understanding the patient's needs, concerns and expectations.",
+  },
+  {
+    icon: <FaShieldHalved size={21} />,
+    title: "Trust & Transparency",
+    text: "We believe in clear communication and helping patients make informed healthcare decisions.",
+  },
+  {
+    icon: <FaHandHoldingHeart size={21} />,
+    title: "Personal Attention",
+    text: "We recognise that every medical journey is different and deserves individual consideration.",
+  },
+  {
+    icon: <FaHeart size={21} />,
+    title: "Care & Commitment",
+    text: "We are committed to providing organised, thoughtful assistance at every stage of the journey.",
+  },
+  {
+    icon: <FaLink size={21} />,
+    title: "Meaningful Connections",
+    text: "We bring patients and medical professionals together to help make specialised healthcare more accessible.",
+  },
+];
+
 const AboutSpecialities = () => {
   return (
     <>
@@ -110,90 +190,33 @@ const AboutSpecialities = () => {
             </div>
           </div>
           <div className="row g-4">
-            <div className="col-12 col-lg-6">
-              <article
-                className={`${styles.aboutPageCard} ${styles.aboutPagePartnerCard}`}
-              >
-                <span className={`${styles.aboutPageIcon}`} aria-hidden="true">
-                  <FaEarthEurope size={21} />
-                </span>
-                <h3 className="div-title">
-                  Amrrut Med Pvt Ltd <span>(UK &amp; Ground)</span>
-                </h3>
-                <ul className={`${styles.aboutPagePartnerList}`}>
-                  <li>
-                    <FaCircleCheck aria-hidden="true" />
-                    <span>
-                      <strong>UK Outreach:</strong> Home visits and scan
-                      collection
-                    </span>
-                  </li>
-                  <li>
-                    <FaCircleCheck aria-hidden="true" />
-                    <span>
-                      <strong>Travel &amp; Visas:</strong> Visa guidance,
-                      flights, hotels
-                    </span>
-                  </li>
-                  <li>
-                    <FaCircleCheck aria-hidden="true" />
-                    <span>
-                      <strong>Mumbai Escort:</strong> Dedicated English-speaking
-                      companion
-                    </span>
-                  </li>
-                  <li>
-                    <FaCircleCheck aria-hidden="true" />
-                    <span>
-                      <strong>UK Follow-Up:</strong> Post-return GP and physio
-                      care
-                    </span>
-                  </li>
-                </ul>
-              </article>
-            </div>
-            <div className="col-12 col-lg-6">
-              <article
-                className={`${styles.aboutPageCard} ${styles.aboutPagePartnerCard} ${styles.isClinical}`}
-              >
-                <span className={`${styles.aboutPageIcon}`} aria-hidden="true">
-                  <FaUserDoctor size={21} />
-                </span>
-                <h3 className="div-title">
-                  Mumbai Clinical Partners <span>(Clinical Care)</span>
-                </h3>
-                <ul className={`${styles.aboutPagePartnerList}`}>
-                  <li>
-                    <FaCircleCheck aria-hidden="true" />
-                    <span>
-                      <strong>48-Hour Review:</strong> Video consult and visa
-                      letter
-                    </span>
-                  </li>
-                  <li>
-                    <FaCircleCheck aria-hidden="true" />
-                    <span>
-                      <strong>Fixed Quotes:</strong> Transparent all-inclusive
-                      pricing
-                    </span>
-                  </li>
-                  <li>
-                    <FaCircleCheck aria-hidden="true" />
-                    <span>
-                      <strong>VIP Scheduling:</strong> Zero-wait clinic and OT
-                      slots
-                    </span>
-                  </li>
-                  <li>
-                    <FaCircleCheck aria-hidden="true" />
-                    <span>
-                      <strong>Discharge Pack:</strong> Notes, implant ID,
-                      fit-to-fly
-                    </span>
-                  </li>
-                </ul>
-              </article>
-            </div>
+            {partners.map((partner) => (
+              <div className="col-12 col-lg-6" key={partner.title}>
+                <article
+                  className={`${styles.aboutPageCard} ${styles.aboutPagePartnerCard} ${partner.cardClass}`}
+                >
+                  <span
+                    className={`${styles.aboutPageIcon}`}
+                    aria-hidden="true"
+                  >
+                    {partner.icon}
+                  </span>
+                  <h3 className="div-title">
+                    {partner.title} <span>{partner.subtitle}</span>
+                  </h3>
+                  <ul className={`${styles.aboutPagePartnerList}`}>
+                    {partner.points.map((point) => (
+                      <li key={point.label}>
+                        <FaCircleCheck aria-hidden="true" />
+                        <span>
+                          <strong>{point.label}</strong> {point.text}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -204,53 +227,25 @@ const AboutSpecialities = () => {
       >
         <div className="container">
           <div className="row g-4">
-            <div className="col-12 col-lg-6 contentAnim">
-              <article
-                className={`${styles.aboutPageCard} ${styles.aboutPageMissionCard}`}
-              >
-                <span
-                  className={`${styles.aboutPageMissionMark}`}
-                  aria-hidden="true"
+            {missions.map((mission) => (
+              <div className="col-12 col-lg-6 contentAnim" key={mission.label}>
+                <article
+                  className={`${styles.aboutPageCard} ${styles.aboutPageMissionCard} ${mission.cardClass}`}
                 >
-                  <FaBullseye size={21} />
-                </span>
-                <span className="section-title contentAnim">
-                  <span></span> OUR MISSION
-                </span>
-                <h2 className="div-title">
-                  Making Specialist <span>Healthcare More Accessible.</span>
-                </h2>
-                <p className="p-content mb-0 contentAnim">
-                  To make specialised healthcare more accessible to UK patients
-                  by connecting them with appropriate medical expertise in
-                  Mumbai and providing thoughtful assistance throughout their
-                  treatment journey.
-                </p>
-              </article>
-            </div>
-            <div className="col-12 col-lg-6 contentAnim">
-              <article
-                className={`${styles.aboutPageCard} ${styles.aboutPageMissionCard} ${styles.isDark}`}
-              >
-                <span
-                  className={`${styles.aboutPageMissionMark}`}
-                  aria-hidden="true"
-                >
-                  <FaEye size={21} />
-                </span>
-                <span className="section-title">
-                  <span></span> OUR VISION
-                </span>
-                <h2 className="div-title">
-                  A Trusted Bridge to Specialist Healthcare.
-                </h2>
-                <p className="p-content mb-0">
-                  To build a trusted bridge between patients and specialist
-                  healthcare, where geographical distance does not become a
-                  barrier to exploring suitable treatment opportunities.
-                </p>
-              </article>
-            </div>
+                  <span
+                    className={`${styles.aboutPageMissionMark}`}
+                    aria-hidden="true"
+                  >
+                    {mission.icon}
+                  </span>
+                  <span className={mission.labelClass}>
+                    <span></span> {mission.label}
+                  </span>
+                  <h2 className="div-title">{mission.title}</h2>
+                  <p className={mission.textClass}>{mission.text}</p>
+                </article>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -274,76 +269,25 @@ const AboutSpecialities = () => {
             </div>
           </div>
           <div className="row g-4">
-            <div className="col-12 col-md-6 col-lg-4 contentAnim">
-              <article
-                className={`${styles.aboutPageCard} ${styles.aboutPageValueCard}`}
+            {values.map((value) => (
+              <div
+                className="col-12 col-md-6 col-lg-4 contentAnim"
+                key={value.title}
               >
-                <span className={`${styles.aboutPageIcon}`} aria-hidden="true">
-                  <FaUserCheck size={21} />
-                </span>
-                <h3 className="div-title">Patient First</h3>
-                <p className="p-content">
-                  Every decision begins with understanding the patient&apos;s
-                  needs, concerns and expectations.
-                </p>
-              </article>
-            </div>
-            <div className="col-12 col-md-6 col-lg-4 contentAnim">
-              <article
-                className={`${styles.aboutPageCard} ${styles.aboutPageValueCard}`}
-              >
-                <span className={`${styles.aboutPageIcon}`} aria-hidden="true">
-                  <FaShieldHalved size={21} />
-                </span>
-                <h3 className="div-title">Trust &amp; Transparency</h3>
-                <p className="p-content">
-                  We believe in clear communication and helping patients make
-                  informed healthcare decisions.
-                </p>
-              </article>
-            </div>
-            <div className="col-12 col-md-6 col-lg-4 contentAnim">
-              <article
-                className={`${styles.aboutPageCard} ${styles.aboutPageValueCard}`}
-              >
-                <span className={`${styles.aboutPageIcon}`} aria-hidden="true">
-                  <FaHandHoldingHeart size={21} />
-                </span>
-                <h3 className="div-title">Personal Attention</h3>
-                <p className="p-content">
-                  We recognise that every medical journey is different and
-                  deserves individual consideration.
-                </p>
-              </article>
-            </div>
-            <div className="col-12 col-md-6 col-lg-4 contentAnim">
-              <article
-                className={`${styles.aboutPageCard} ${styles.aboutPageValueCard}`}
-              >
-                <span className={`${styles.aboutPageIcon}`} aria-hidden="true">
-                  <FaHeart size={21} />
-                </span>
-                <h3 className="div-title">Care &amp; Commitment</h3>
-                <p className="p-content">
-                  We are committed to providing organised, thoughtful assistance
-                  at every stage of the journey.
-                </p>
-              </article>
-            </div>
-            <div className="col-12 col-md-6 col-lg-4 contentAnim">
-              <article
-                className={`${styles.aboutPageCard} ${styles.aboutPageValueCard}`}
-              >
-                <span className={`${styles.aboutPageIcon}`} aria-hidden="true">
-                  <FaLink size={21} />
-                </span>
-                <h3 className="div-title">Meaningful Connections</h3>
-                <p className="p-content">
-                  We bring patients and medical professionals together to help
-                  make specialised healthcare more accessible.
-                </p>
-              </article>
-            </div>
+                <article
+                  className={`${styles.aboutPageCard} ${styles.aboutPageValueCard}`}
+                >
+                  <span
+                    className={`${styles.aboutPageIcon}`}
+                    aria-hidden="true"
+                  >
+                    {value.icon}
+                  </span>
+                  <h3 className="div-title">{value.title}</h3>
+                  <p className="p-content">{value.text}</p>
+                </article>
+              </div>
+            ))}
           </div>
         </div>
       </section>

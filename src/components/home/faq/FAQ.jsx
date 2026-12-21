@@ -2,6 +2,7 @@ import { useState } from "react";
 import styles from "./FAQ.module.css";
 import { GoArrowRight, GoPlus } from "react-icons/go";
 import { FiMinus } from "react-icons/fi";
+import Link from "next/link";
 
 const categories = [
   "All",
@@ -15,7 +16,8 @@ const faqData = [
   {
     id: 1,
     category: "Our Role & Support",
-    question: "What does Amrrut Med LLP do, and are you a hospital or UK clinic?",
+    question:
+      "What does Amrrut Med LLP do, and are you a hospital or UK clinic?",
     answer:
       "Amrrut Medi helps UK patients connect with experienced medical specialists and partner hospitals in Mumbai. We coordinate the patient journey and provide guidance and practical support. We are not a hospital or a UK clinic.",
   },
@@ -99,10 +101,11 @@ export default function FAQ() {
     <section className={styles.faqSection} id="faq">
       <div className="container">
         <div className="row">
-
           <div className="col-lg-4 col-md-12">
             <div className={styles.faqLeft}>
-              <span className="section-title" data-intro><span></span>  Here when you need clarity</span>
+              <span className="section-title" data-intro>
+                <span></span> Here when you need clarity
+              </span>
               <h2 className="title">
                 Questions Before
                 <span>You Begin?</span>
@@ -112,7 +115,6 @@ export default function FAQ() {
 
           <div className="col-lg-8 col-md-12">
             <div className={styles.faqRight}>
-
               {/* CATEGORY TABS */}
               <div className={styles.categoryWrapper}>
                 {categories.map((category) => (
@@ -165,9 +167,7 @@ export default function FAQ() {
                         className={styles.answerWrapper}
                         hidden={!isOpen}
                       >
-                        <p className={styles.faqAnswer}>
-                          {item.answer}
-                        </p>
+                        <p className={styles.faqAnswer}>{item.answer}</p>
                       </div>
                     </div>
                   );
@@ -175,14 +175,12 @@ export default function FAQ() {
               </div>
 
               {/* VIEW ALL FAQ */}
-              <a href="/faq" className={styles.viewAllBtn}>
+              <Link href="/faq" className={styles.viewAllBtn}>
                 View All FAQ
                 <GoArrowRight aria-hidden="true" />
-              </a>
-
+              </Link>
             </div>
           </div>
-
         </div>
       </div>
     </section>
