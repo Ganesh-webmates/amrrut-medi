@@ -14,8 +14,7 @@
 .breadcrumbOverlay {
   position: absolute;
   inset: 0;
-  background: #2045B7
-  ;
+  background: #2045b7;
 }
 
 .breadcrumbContent {
@@ -59,4 +58,17 @@
 .breadcrumbArrow {
   font-size: 16px;
   color: #fff;
+}
+
+@media (max-width: 576px) {
+  .breadcrumbBanner {
+    min-height: 230px;
+  }
+
+  .breadcrumbContent h1 {
+    font-size: 24px;
+  }
+  .breadcrumbList {
+    font-size: 14px;
+  }
 }

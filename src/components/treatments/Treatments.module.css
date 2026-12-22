@@ -178,7 +178,6 @@
   margin-top: auto;
 }
 
-
 /* details: quick facts overlapping the hero */
 .treatmentFacts {
   position: relative;
@@ -415,35 +414,93 @@
   gap: 16px;
   margin-top: 28px;
 }
+/* ========== Responsive ========== */
+
+/* Large desktops */
+@media (min-width: 1400px) {
+  .treatmentHero {
+    min-height: 600px;
+  }
+}
+
+/* Short laptop screens: the sidebar is taller than the window, so don't pin it */
+@media (min-width: 992px) and (max-height: 800px) {
+  .treatmentAside {
+    position: static;
+  }
+}
+
+/* Small laptops */
+@media (max-width: 1199.98px) {
+  .treatmentHero {
+    min-height: 500px;
+  }
+  .treatmentCardMedia {
+    height: 260px;
+  }
+  .treatmentBlock .aboutPageMedia {
+    height: 400px;
+  }
+  .treatmentAside {
+    padding: 28px 22px;
+  }
+  .treatmentFactsCard {
+    padding: 22px 8px;
+  }
+  .treatmentFact {
+    gap: 10px;
+    padding: 4px 8px;
+  }
+}
+
+/* Tablets */
 @media (max-width: 991.98px) {
   .treatmentSection {
     padding-top: 68px;
     padding-bottom: 68px;
   }
+  .treatmentHero {
+    min-height: 460px;
+    padding: 80px 0 120px;
+  }
+  .treatmentBlock .aboutPageMedia {
+    height: 360px;
+  }
+  .treatmentBlock + .treatmentBlock {
+    margin-top: 60px;
+  }
   .treatmentAside {
     position: static;
+    padding: 34px 30px;
   }
 }
-@media (max-width: 767.98px) {
+
+/* Large phones */
+@media (max-width: 768px) {
   .treatmentSection {
     padding-top: 56px;
     padding-bottom: 56px;
   }
   .treatmentHero {
-    min-height: 0;
-    padding: 60px 0 100px;
+    min-height: 525px;
+    padding: 60px 0 104px;
+  }
+  .treatmentFacts {
+    margin-top: -56px;
+  }
+  .treatmentFactsCard {
+    padding: 18px 8px;
+    border-radius: 20px;
   }
   .treatmentCardMedia {
-    height: 220px;
+    height: 240px;
   }
   .treatmentBlock .aboutPageMedia {
-    height: 320px;
+    height: 300px;
+    margin-bottom: 22px;
   }
   .treatmentBlock + .treatmentBlock {
-    margin-top: 56px;
-  }
-  .treatmentFact {
-    padding: 4px 6px;
+    margin-top: 48px;
   }
   .treatmentEnquiryModal :global(.modal-header) {
     padding: 24px 22px 0;
@@ -452,6 +509,100 @@
     padding: 20px 22px 24px;
   }
 }
+
+/* Phones */
+@media (max-width: 575.98px) {
+  .treatmentSection {
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+  /* Bootstrap's g-5 gap is wider than the screen padding and causes side scroll */
+  .treatmentSection :global(.row.g-5) {
+    --bs-gutter-x: 1.5rem;
+  }
+  .treatmentHero {
+    min-height: 560px;
+    padding: 40px 0 80px;
+  }
+  .treatmentActions,
+  .aboutPageActions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    margin-top: 22px;
+  }
+  .treatmentActions > *,
+  .aboutPageActions > * {
+    justify-content: center;
+    text-align: center;
+  }
+  .aboutPageOutline {
+    padding: 10px 20px;
+  }
+  .treatmentFacts {
+    margin-top: -40px;
+  }
+  .treatmentFact {
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 8px;
+    text-align: center;
+  }
+  .treatmentFact .aboutPageIcon {
+    flex-basis: 42px;
+    width: 42px;
+    height: 42px;
+  }
+  .treatmentCardMedia {
+    height: 210px;
+  }
+  .treatmentCardBody {
+    padding: 0 20px 24px;
+  }
+  .treatmentBlock .aboutPageMedia {
+    height: 230px;
+  }
+  .treatmentBlock + .treatmentBlock {
+    margin-top: 40px;
+  }
+  .treatmentSteps li {
+    padding: 0 0 24px 52px;
+  }
+  .treatmentSteps li::before {
+    width: 36px;
+    height: 36px;
+  }
+  .treatmentSteps li::after {
+    top: 36px;
+    left: 17px;
+  }
+  .treatmentAside {
+    padding: 26px 18px;
+    border-radius: 20px;
+  }
+  .treatmentAsideContact span {
+    min-width: 0;
+  }
+  .treatmentAsideLinks a {
+    padding: 12px;
+  }
+}
+
+@media (max-width: 359.98px) {
+  .treatmentHero {
+    padding: 32px 0 72px;
+  }
+  .treatmentFact {
+    padding: 4px;
+  }
+  .treatmentBlock .aboutPageMedia {
+    height: 200px;
+  }
+  .treatmentAside {
+    padding: 22px 14px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .treatmentCard,
   .treatmentCardIcon {
