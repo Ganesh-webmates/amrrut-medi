@@ -1,0 +1,65 @@
+.termsSection {
+  padding: 80px 0 60px;
+}
+
+.title {
+  margin-bottom: 16px;
+  font-family: var(--font-Manrope);
+  font-size: 40px;
+  line-height: 1.2;
+  font-weight: var(--fw-SemiBold);
+  color: var(--c-2045B7);
+}
+
+.block {
+  margin-top: 32px;
+}
+
+.block h2 {
+  margin-bottom: 10px;
+  font-family: var(--font-Manrope);
+  font-size: 22px;
+  line-height: 1.35;
+  font-weight: var(--fw-SemiBold);
+  color: var(--c-202025);
+}
+
+.text {
+  margin: 0;
+  font-family: var(--font-Manrope);
+  font-size: var(--fs-16);
+  line-height: 1.75;
+  color: var(--c-202025);
+}
+
+@media (max-width: 991px) {
+  .termsSection {
+    padding: 40px 0 50px;
+  }
+
+  .title {
+    font-size: 32px;
+  }
+
+  .block h2 {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 575px) {
+  .title {
+    font-size: 28px;
+  }
+
+  .block {
+    margin-top: 24px;
+  }
+
+  .block h2 {
+    font-size: 18px;
+  }
+
+  .text {
+    font-size: var(--fs-14);
+  }
+}

@@ -139,11 +139,11 @@ const Footer = () => {
 
             <div className="col-lg-5 col-12">
               <div className={styles.legalLinks}>
-                <Link href="#terms">Term of Use</Link>
+                <Link href="/terms-of-use">Term of Use</Link>
                 <span>|</span>
-                <Link href="#privacy">Privacy Policy</Link>
+                <Link href="/privacy-policy">Privacy Policy</Link>
                 <span>|</span>
-                <Link href="#compliance">Compliance</Link>
+                <Link href="/compliance">Compliance</Link>
               </div>
             </div>
           </div>
