@@ -1,4 +1,3 @@
-
 .supportSection {
   align-items: stretch;
   width: 100%;
@@ -8,8 +7,6 @@
   position: relative;
   overflow: hidden;
 }
-
-
 .background {
   position: absolute;
   inset: 0;
@@ -19,17 +16,12 @@
   background-repeat: no-repeat;
   background-size: 100% 100%;
 }
-
-
 .overlay {
   position: absolute;
   inset: 0;
   z-index: 1;
- 
   background: radial-gradient(54.67% 51.99% at 86.43% 84.68%, #1c1d27b3 0%, #00000000 100%);
 }
-
-
 .contentWrapper {
   position: relative;
   z-index: 2;
@@ -37,17 +29,13 @@
   flex-direction: column;
   justify-content: space-between;
 }
-
-
 .leftContent {
   max-width: 720px;
 }
-
 .leftContent :global(.section-title) {
-    background: #e3edff;
+  background: #e3edff;
   color: var(--c-2045B7);
 }
-
 .leftContent h2 {
   margin: 0;
   color: var(--c-ffffff);
@@ -55,24 +43,19 @@
   font-size: var(--fs-60);
   line-height: var(--lh-60);
 }
-
 .leftContent h2 span {
   display: block;
 }
-
 .rightContent {
   width: 100%;
   display: flex;
   justify-content: flex-end;
   margin-top: 125px;
 }
-
 .supportList {
   width: 450px;
   max-width: 100%;
 }
-
-
 .supportItem {
   position: relative;
   padding: 14px 12px;
@@ -80,7 +63,6 @@
   border-bottom: 1px solid rgba(255, 255, 255, 0.24);
   transition: background 0.3s ease;
 }
-
 .supportItem p {
   margin: 0;
   color: var(--c-ffffff);
@@ -89,63 +71,50 @@
   font-weight: var(--fw-Medium);
   line-height: var(--lh-24);
 }
-
 .supportItem:hover {
   background: rgba(255, 255, 255, 0.12);
 }
-
-
 @media (max-width: 991px) {
-  .supportSection,
   .contentWrapper {
     min-height: 600px;
   }
-
   .contentWrapper {
     padding: 50px 0;
   }
-
-
   .rightContent {
     margin-top: 50px;
   }
-
   .supportList {
     width: 370px;
   }
+  .supportSection {
+    width: 100%;
+    margin-top: 0;
+    padding: 0px 0 30px;
+  }
 }
-
-
-@media (max-width: 575px) {
+@media (max-width: 767px) {
   .supportSection,
   .contentWrapper {
     min-height: 620px;
   }
-
   .background {
-    background-position: 55% center;
+    background-position: 30% center;
+    background-size: auto 100%;
   }
-
   .overlay {
     background: rgba(5, 25, 50, 0.62);
   }
-
   .contentWrapper {
     padding: 40px 0;
   }
-
-
   .rightContent {
-    justify-content: center;
     margin-top: 65px;
   }
-
   .supportList {
-    width: 100%;
+    width: auto;
   }
-
   .supportItem {
-    padding: 13px 5px;
+    padding: 4px 5px;
   }
-
 }

@@ -188,7 +188,7 @@ p {
   gap: 7px;
   margin-bottom: 12px;
   border-radius: 30px;
-  background:  #5e9cff1a;
+  background: #5e9cff1a;
 }
 .section-title span {
   width: 10px;
@@ -236,7 +236,6 @@ p {
 }
 .div-text {
   font-size: var(--fs-24);
-
   line-height: var(--lh-24);
   color: var(--c-202025);
   font-weight: var(--fw-SemiBold);
@@ -290,11 +289,8 @@ p {
 .view-more-text {
   display: inline-block;
 }
-
 /* consultButton */
-
 /* COMMON BUTTON */
-
 .commonBtn {
   min-height: 48px;
   padding: 0 32px;
@@ -313,38 +309,30 @@ p {
   border-radius: 50px;
   text-decoration: none;
   white-space: nowrap;
-
   box-shadow: 0 5px 15px rgba(32, 69, 183, 0.15);
   transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
-
 .commonBtn:hover {
-  background: linear-gradient(
-    180deg,
-    #3E87FD 0%,
-    #001D77 100%
-  );
+  background: linear-gradient(180deg,
+      #3E87FD 0%,
+      #001D77 100%);
   color: var(--c-ffffff) !important;
   transform: translateY(-3px);
   box-shadow: 0 10px 25px rgba(32, 69, 183, 0.3);
 }
-
 .commonBtn:active {
   transform: translateY(-1px) scale(0.98);
   box-shadow: 0 3px 10px rgba(32, 69, 183, 0.2);
 }
-
 .commonBtn:focus-visible {
   outline: 2px solid var(--c-5e9cff);
   outline-offset: 4px;
 }
-
 @media (prefers-reduced-motion: reduce) {
   .commonBtn {
     transition: none;
   }
 }
-
 @media (max-width: 575px) {
   .commonBtn {
     min-height: 50px;
@@ -352,7 +340,6 @@ p {
     font-size: var(--fs-14);
   }
 }
-
 /* consultButton */
 .img-zoom {
   overflow: hidden;
@@ -417,7 +404,7 @@ p {
   .container {
     max-width: 1460px;
   }
- :root {
+  :root {
     --fs-12: 11px;
     --fs-14: 13px;
     --fs-16: 15px;
@@ -471,7 +458,6 @@ p {
     --fs-50: 34px;
     --fs-60: 40px;
     --fs-80: 60px;
-
     --lh-12: 22px;
     --lh-14: 24px;
     --lh-16: 25px;
@@ -523,7 +509,34 @@ p {
     max-width: 100%;
     padding: 0 15px;
   }
+  :root {
+    --fs-12: 11px;
+    --fs-14: 12px;
+    --fs-16: 14px;
+    --fs-18: 14px;
+    --fs-20: 15px;
+    --fs-24: 17px;
+    --fs-28: 18px;
+    --fs-32: 20px;
+    --fs-42: 22px;
+    --fs-48: 26px;
+    --fs-50: 28px;
+    --fs-60: 36px;
+    --fs-80: 48px;
+    --lh-12: 18px;
+    --lh-14: 18px;
+    --lh-16: 20px;
+    --lh-18: 22px;
+    --lh-20: 24px;
+    --lh-24: 26px;
+    --lh-28: 28px;
+    --lh-32: 30px;
+    --lh-42: 32px;
+    --lh-48: 36px;
+    --lh-50: 38px;
+    --lh-60: 46px;
+    --lh-80: 58px;
+  }
 }
-@media (max-width: 575.98px) {
-}
+@media (max-width: 575.98px) {}
 /* responsive css */
