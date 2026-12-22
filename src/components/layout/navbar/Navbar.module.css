@@ -333,15 +333,14 @@
   .menuToggle {
     display: flex;
   }
+  .scrolled {
+    padding: 6px 0px;
+  }
 }
 
 @media (max-width: 575px) {
   .pageHeader {
     padding: 8px 10px;
-  }
-
-  .scrolled {
-    padding: 6px 10px;
   }
 
   .navbar {

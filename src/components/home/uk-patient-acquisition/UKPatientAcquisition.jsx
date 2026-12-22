@@ -182,7 +182,7 @@ export default function UKPatientAcquisition() {
                   <span></span> UK Patient Acquisition
                 </span>
                 <h2 className={`${styles.heading} acquisitionContentAnim`}>
-                  How We Reach &<span>Qualify UK Patients</span>
+                  How We Reach & <span>Qualify UK Patients</span>
                 </h2>
                 <div className={styles.methodList}>
                   {acquisitionMethods.map((item) => (

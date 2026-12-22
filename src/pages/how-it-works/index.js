@@ -5,7 +5,7 @@ import React from 'react'
 const index = () => {
   return (
     <Layout>
-        <Breadcrumb title="How its Works" />
+        <Breadcrumb title="How It Workss" />
     </Layout>
   )
 }

@@ -119,4 +119,8 @@
   .heroSection {
     min-height: 600px;
   }
+  .secondaryBtn {
+    min-height: 42px;
+    padding: 0 20px;
+}
 }

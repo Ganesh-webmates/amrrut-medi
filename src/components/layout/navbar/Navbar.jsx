@@ -45,7 +45,7 @@ const Navbar = () => {
             <Link href="/treatment">Treatment</Link>
             <Link href="/about-us">About Us</Link>
             <Link href="/specialists">Specialists</Link>
-            <Link href="/how-it-works">How its Work</Link>
+            <Link href="/how-it-works">How It Works</Link>
             <Link href="/contact-us">Contact Us</Link>
           </nav>
 
@@ -111,7 +111,7 @@ const Navbar = () => {
             </Link>
 
             <Link href="/how-it-works" onClick={() => setMenuOpen(false)}>
-              How its Work
+              How It Works
             </Link>
 
             <Link href="/contact-us" onClick={() => setMenuOpen(false)}>

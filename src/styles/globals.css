@@ -538,5 +538,30 @@ p {
     --lh-80: 58px;
   }
 }
-@media (max-width: 575.98px) {}
+@media (max-width: 575.98px) {
+  :root {
+    --fs-50: 28px;
+    --fs-60: 32px;
+    --fs-80: 38px;
+    --lh-50: 38px;
+    --lh-60: 42px;
+    --lh-80: 48px;
+  }
+  .commonBtn {
+    min-height: 42px;
+    font-size: var(--fs-14);
+    padding: 0 20px;
+  }
+}
+@media (max-width: 375px) {
+  :root {
+    --fs-50: 26px;
+    --fs-60: 28px;
+    --fs-80: 30px;
+    --lh-50: 36px;
+    --lh-60: 40px;
+    --lh-80: 37px;
+  }
+  
+}
 /* responsive css */

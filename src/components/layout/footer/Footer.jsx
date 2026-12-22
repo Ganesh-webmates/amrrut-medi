@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { FaWhatsapp, FaFacebookF, FaInstagram } from "react-icons/fa";
 import { FiPhone, FiMail } from "react-icons/fi";
-import FooterLogo from "@/src/assets/images/footer-logo.jpg";
+import FooterLogo from "@/src/assets/images/footer-logo.png";
 import styles from "./Footer.module.css";
 
 const Footer = () => {
@@ -69,7 +69,7 @@ const Footer = () => {
                   <Link href="/treatment">Treatment</Link>
                 </li>
                 <li>
-                  <Link href="/how-it-works">How its Work</Link>
+                  <Link href="/how-it-works">How It Works</Link>
                 </li>
                 <li>
                   <Link href="/contact-us">Contact Us</Link>

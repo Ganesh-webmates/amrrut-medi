@@ -260,3 +260,8 @@
     margin-top: 12px;
   }
 }
+@media (max-width: 576px) {
+.progressTrack {
+    height: 81%;
+}
+}
