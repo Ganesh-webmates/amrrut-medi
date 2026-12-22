@@ -3,7 +3,6 @@ import Image from "next/image";
 import Link from "next/link";
 import styles from "./ClinicalPanel.module.css";
 import doctorImage from "@/src/assets/images/doctors/dr-dhananjay-parab.jpg";
-
 const doctors = [
   {
     id: 1,
@@ -33,7 +32,6 @@ const doctors = [
     experience: "21+ YEARS",
   },
 ];
-
 const ClinicalPanel = () => {
   return (
     <section
@@ -49,12 +47,11 @@ const ClinicalPanel = () => {
             Meet The Amrrut Medi Mumbai Clinical Panel
           </h2>
         </div>
-
         <div className="row g-4">
           {doctors.map((doctor) => (
             <div className="col-lg-4 col-md-6 col-12" key={doctor.id}>
-              <Link href="/specialists/specialist-detail">
-                <article className={`${styles.doctorCard} clinicalAnim`}>
+              <article className={`${styles.doctorCard} clinicalAnim`}>
+                <Link href="/specialists/specialist-detail" className="d-block">
                   <div className={styles.doctorImage}>
                     <Image
                       src={doctor.image}
@@ -63,25 +60,20 @@ const ClinicalPanel = () => {
                       className={styles.image}
                     />
                   </div>
-
                   <div className={styles.doctorInfo}>
                     <span className="small-text">{doctor.qualification}</span>
-
                     <h3 className="div-sub-title">{doctor.name}</h3>
-
                     <p className={`small-text ${styles.speciality}`}>
                       {doctor.speciality}
                     </p>
-
                     <div className={styles.cardDivider}></div>
-
                     <div className={styles.experience}>
                       <span className={styles.experienceIcon}></span>
                       <span>{doctor.experience}</span>
                     </div>
                   </div>
-                </article>
-              </Link>
+                </Link>
+              </article>
             </div>
           ))}
         </div>
@@ -89,5 +81,4 @@ const ClinicalPanel = () => {
     </section>
   );
 };
-
 export default ClinicalPanel;

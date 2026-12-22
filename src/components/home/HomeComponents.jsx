@@ -11,9 +11,6 @@ import PatientJourney from "./patient-journey/PatientJourney";
 import UKMumbaiSupport from "./uk-mumbai-support/UKMumbaiSupport";
 import FAQ from "./faq/FAQ";
 import ContactEnquiry from "./contact-enquiry/ContactEnquiry";
-
-
-
 const HomeComponents = () => {
   return (
     <Layout>
@@ -31,5 +28,4 @@ const HomeComponents = () => {
     </Layout>
   );
 };
-
 export default HomeComponents;

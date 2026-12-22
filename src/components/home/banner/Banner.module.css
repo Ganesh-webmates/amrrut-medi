@@ -1,4 +1,3 @@
-
 .heroSection {
   width: 100%;
   min-height: 100vh;
@@ -8,46 +7,39 @@
   overflow: hidden;
   border-radius: 15px;
 }
-
 .heroVideo {
   object-fit: cover;
-    object-position: center;
-    z-index: 0;
-    width: calc(100% - 30px);
-    height: calc(100% - 30px);
-    margin: 15px auto;
-    position: absolute;
-    inset: 0;
-     border-radius: 15px;
+  object-position: center;
+  z-index: 0;
+  width: calc(100% - 30px);
+  height: calc(100% - 30px);
+  margin: 15px auto;
+  position: absolute;
+  inset: 0;
+  border-radius: 15px;
 }
-
 .heroOverlay {
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: linear-gradient(
-    90deg,
-    rgba(10, 31, 72, 0.58) 0%,
-    rgba(10, 31, 72, 0.28) 45%,
-    rgba(10, 31, 72, 0.02) 100%
-  );
-    width: calc(100% - 30px);
-    height: calc(100% - 30px);
-    margin: 15px auto;
-    border-radius: 15px;
+  background: linear-gradient(90deg,
+      rgba(10, 31, 72, 0.58) 0%,
+      rgba(10, 31, 72, 0.28) 45%,
+      rgba(10, 31, 72, 0.02) 100%);
+  width: calc(100% - 30px);
+  height: calc(100% - 30px);
+  margin: 15px auto;
+  border-radius: 15px;
 }
-
 .heroSection :global(.container) {
   position: relative;
   z-index: 2;
 }
-
 .heroContent {
   max-width: 750px;
   padding-bottom: 75px;
   color: var(--c-ffffff);
 }
-
 .heroContent h1 {
   color: var(--c-ffffff);
   margin-bottom: 18px;
@@ -61,14 +53,12 @@
   line-height: var(--lh-16);
   margin-bottom: 25px;
 }
-
 .heroButtons {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 15px;
 }
-
 .secondaryBtn {
   min-height: 48px;
   padding: 0 32px;
@@ -84,59 +74,49 @@
   text-decoration: none;
   transition: all 0.4s ease;
 }
-
 .secondaryBtn:hover {
   background: var(--c-2045B7);
   color: var(--c-ffffff);
   transform: translateY(-3px);
 }
-
 @media (max-width: 1280px) {
   .heroSection {
     min-height: 700px;
-}
+  }
 }
 @media (max-width: 991px) {
   .heroContent {
     max-width: 680px;
-}
+  }
 }
 @media (max-width: 991px) {
   .heroSection {
     min-height: 700px;
   }
-
   .heroContent {
     padding-bottom: 65px;
   }
 }
-
 @media (max-width: 767px) {
   .heroSection {
-    min-height: 650px;
+    min-height: 580px;
   }
-
   .heroVideo {
     object-position: 58% center;
   }
-
   .heroOverlay {
-    background: linear-gradient(
-      0deg,
-      rgba(10, 31, 72, 0.85),
-      rgba(10, 31, 72, 0.2)
-    );
+    background: linear-gradient(0deg,
+        rgba(10, 31, 72, 0.85),
+        rgba(10, 31, 72, 0.2));
   }
-
   .heroContent {
-    padding-bottom: 45px;
+    padding: 20px 20px;
+    max-width: 100%;
+    margin-bottom: 40px;
   }
-
 }
-
 @media (max-width: 575px) {
   .heroSection {
     min-height: 600px;
   }
-
 }

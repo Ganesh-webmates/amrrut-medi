@@ -25,7 +25,6 @@
 .accent {
   color: #2467b8;
 }
-
 /* ---------- Deck (right) ---------- */
 .deck {
   position: relative;
@@ -33,7 +32,6 @@
   gap: 1.5rem;
   padding: 1.5rem;
 }
-
 .card {
   position: relative;
   display: flex;
@@ -54,7 +52,6 @@
 .card3 {
   background: linear-gradient(160deg, #2045b7, #2045b7);
 }
-
 .cardIcon {
   position: absolute;
   right: -8%;
@@ -66,13 +63,11 @@
   z-index: 0;
   user-select: none;
 }
-
 .media,
 .cardContent {
   position: relative;
   z-index: 1;
 }
-
 .media {
   position: relative;
   width: 100%;
@@ -85,11 +80,9 @@
   object-fit: cover;
   transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
-
 .media:hover .img {
   transform: scale(1.12);
 }
-
 .cardTitle {
   margin: 10px 0 0;
   color: var(--c-ffffff);
@@ -108,9 +101,6 @@
   /* max-width: 46ch; */
   opacity: 0.92;
 }
-
-
-
 /* ---------- Desktop: cards overlap in one fixed-height deck ---------- */
 @media (min-width: 992px) {
   .deck {
@@ -125,7 +115,8 @@
     inset: 0;
     height: calc(100% + 100px);
     padding: 7.5rem 7rem;
-    border-radius: 0 0 0 32px; /* bleeds to the right edge, as in Figma */
+    border-radius: 0 0 0 32px;
+    /* bleeds to the right edge, as in Figma */
     box-shadow: -10px 0 30px rgba(10, 40, 100, 0.18);
   }
   .cardIcon {
@@ -157,12 +148,31 @@
 }
 @media (max-width: 991px) {
   .card {
-    height: 500px;
+    height: 600px;
     width: 100%;
     padding: 2rem 2rem;
   }
   .media {
     width: 100%;
     max-height: 500px;
+  }
+  .deck {
+    height: auto;
+  }
+  .cardIcon {
+    display: none;
+  }
+}
+@media (max-width: 767px) {
+  .card {
+    width: 100%;
+    height: auto;
+    padding: 2rem;
+  }
+  .deck {
+    padding: 0 15px;
+  }
+  .section {
+    padding-bottom: 40px;
   }
 }

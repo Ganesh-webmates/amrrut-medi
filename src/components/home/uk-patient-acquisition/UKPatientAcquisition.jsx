@@ -15,9 +15,7 @@ import styles from "./UKPatientAcquisition.module.css";
 import ukPatientImage from "@/src/assets/images/uk-patient-acquisition.jpg";
 import ukHomeVisitImage from "@/src/assets/images/uk-home-visits.jpg";
 import Link from "next/link";
-
 gsap.registerPlugin(ScrollTrigger);
-
 const onboardingSteps = [
   {
     id: 1,
@@ -44,13 +42,11 @@ const onboardingSteps = [
     description: "15-minute consult and travel booking",
   },
 ];
-
 const onboardingHighlights = [
   "UK GDPR consent",
   "48-hour Mumbai review",
   "15-minute surgeon call",
 ];
-
 const acquisitionMethods = [
   {
     id: 1,
@@ -81,11 +77,9 @@ const acquisitionMethods = [
       "Clear treatment information, transparent pricing and specialist introduction videos.",
   },
 ];
-
 export default function UKPatientAcquisition() {
   const sectionRef = useRef(null);
   const onboardingRef = useRef(null);
-
   useEffect(() => {
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({
@@ -95,7 +89,6 @@ export default function UKPatientAcquisition() {
           toggleActions: "play none none none",
         },
       });
-
       tl.from(".acquisitionImageAnim", {
         x: -60,
         opacity: 0,
@@ -125,7 +118,6 @@ export default function UKPatientAcquisition() {
           "-=0.4",
         );
     }, sectionRef);
-
     const onboardingCtx = gsap.context(() => {
       const onboardingTl = gsap.timeline({
         scrollTrigger: {
@@ -134,7 +126,6 @@ export default function UKPatientAcquisition() {
           toggleActions: "play none none none",
         },
       });
-
       onboardingTl
         .from(".onboardingHeaderAnim", {
           y: 30,
@@ -165,13 +156,11 @@ export default function UKPatientAcquisition() {
           "-=0.6",
         );
     }, onboardingRef);
-
     return () => {
       ctx.revert();
       onboardingCtx.revert();
     };
   }, []);
-
   return (
     <>
       <section ref={sectionRef} className={styles.acquisitionSection}>
@@ -181,12 +170,9 @@ export default function UKPatientAcquisition() {
               <Image
                 src={ukPatientImage}
                 alt="Doctor consulting and supporting a patient"
-                fill
-                sizes="(max-width: 767px) 100vw, 35vw"
                 className={styles.patientImage}
               />
             </div>
-
             <div className={styles.contentPanel}>
               <div className={styles.contentInner}>
                 <span
@@ -195,11 +181,9 @@ export default function UKPatientAcquisition() {
                 >
                   <span></span> UK Patient Acquisition
                 </span>
-
                 <h2 className={`${styles.heading} acquisitionContentAnim`}>
                   How We Reach &<span>Qualify UK Patients</span>
                 </h2>
-
                 <div className={styles.methodList}>
                   {acquisitionMethods.map((item) => (
                     <div
@@ -207,7 +191,6 @@ export default function UKPatientAcquisition() {
                       key={item.id}
                     >
                       <div className={styles.iconWrapper}>{item.icon}</div>
-
                       <div className={styles.methodContent}>
                         <h3>{item.title}</h3>
                         <p>{item.description}</p>
@@ -215,20 +198,11 @@ export default function UKPatientAcquisition() {
                     </div>
                   ))}
                 </div>
-
-                {/* CTA */}
-                <Link
-                  href="/contact-us"
-                  className={`commonBtn ${styles.consultationBtn} acquisitionContentAnim`}
-                >
-                  Book a Consultation
-                </Link>
               </div>
             </div>
           </div>
         </div>
       </section>
-
       <section
         ref={onboardingRef}
         className={styles.onboardingSection}
@@ -246,25 +220,21 @@ export default function UKPatientAcquisition() {
                 Personal UK Home Visits <span>&amp; Pre-Op Dossier</span>
               </h2>
             </div>
-
             <p className={`${styles.onboardingIntro} onboardingHeaderAnim`}>
               In-home family consultation builds pre-travel trust
             </p>
           </div>
-
           <div className={styles.onboardingGrid}>
             <div className={`${styles.onboardingVisual} onboardingImageAnim`}>
               <div className={styles.onboardingImage}>
                 <Image
                   src={ukHomeVisitImage}
                   alt="UK family reviewing consultation documents with a care coordinator"
-                  sizes="(max-width: 991px) 100vw, 48vw"
                   className={styles.onboardingPhoto}
                   style={{ width: "100%", height: "auto" }}
                 />
               </div>
             </div>
-
             <div className={styles.onboardingContent}>
               <ol className={styles.onboardingList}>
                 {onboardingSteps.map((step) => (
@@ -275,7 +245,6 @@ export default function UKPatientAcquisition() {
                     <span className={styles.onboardingNumber}>
                       {String(step.id).padStart(2, "0")}
                     </span>
-
                     <div className={styles.onboardingCard}>
                       <span className={styles.onboardingCardIcon}>
                         {step.icon}
@@ -288,7 +257,6 @@ export default function UKPatientAcquisition() {
                   </li>
                 ))}
               </ol>
-
               <ul className={`${styles.onboardingChips} onboardingContentAnim`}>
                 {onboardingHighlights.map((item) => (
                   <li key={item}>{item}</li>

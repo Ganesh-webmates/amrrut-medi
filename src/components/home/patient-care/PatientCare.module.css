@@ -1,4 +1,3 @@
-
 .patientCareSection {
   position: relative;
   width: 100%;
@@ -10,7 +9,6 @@
   padding: 100px 0;
   background: var(--c-ffffff);
 }
-
 .backgroundImage {
   position: absolute;
   inset: 0;
@@ -28,7 +26,6 @@
   0% {
     transform: scale(1);
   }
-
   100% {
     transform: scale(1.15);
   }
@@ -36,16 +33,13 @@
 .overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.92) 0%,
-    rgba(255, 255, 255, 0.68) 30%,
-    rgba(255, 255, 255, 0.05) 65%,
-    rgba(255, 255, 255, 0.02) 100%
-  );
+  background: linear-gradient(180deg,
+      rgba(255, 255, 255, 0.92) 0%,
+      rgba(255, 255, 255, 0.68) 30%,
+      rgba(255, 255, 255, 0.05) 65%,
+      rgba(255, 255, 255, 0.02) 100%);
   z-index: 1;
 }
-
 .content {
   position: relative;
   z-index: 2;
@@ -53,14 +47,12 @@
   margin: 0 auto;
   text-align: center;
 }
-
 .content h2 {
   color: var(--c-202025);
   margin: 0 0 28px;
   line-height: var(--lh-50);
   font-weight: var(--fw-Regular);
 }
-
 .discoverBtn {
   display: inline-flex;
   align-items: center;
@@ -76,40 +68,49 @@
   text-decoration: none;
   transition: all 0.3s ease;
 }
-
 .discoverBtn:hover {
   color: var(--c-ffffff);
   transform: translateY(-3px);
   box-shadow: 0 6px 18px rgba(32, 69, 183, 0.25);
 }
-
 @media (max-width: 1600px) {
   .patientCareSection {
     min-height: 1140px;
     padding: 50px 0;
-}
+  }
 }
 @media (max-width: 1480px) {
   .patientCareSection {
     min-height: 950px;
-}
+  }
 }
 @media (max-width: 1024px) {
   .patientCareSection {
     min-height: 850px;
+  }
 }
+@media (max-width: 991px) {
+  .content h2 {
+    line-height: var(--lh-32);
+    font-size: var(--fs-48);
+  }
+  .patientCareSection {
+    min-height: 770px;
+  }
 }
 @media (max-width: 767px) {
   .patientCareSection {
     min-height: 470px;
     padding-top: 35px;
   }
-
   .backgroundImage {
     background-position: 48% center;
+    opacity: 0.3;
   }
-
   .content {
     padding: 0 12px;
+  }
+  .stepDetails {
+    grid-template-columns: 100px minmax(0, 1fr);
   }
 }

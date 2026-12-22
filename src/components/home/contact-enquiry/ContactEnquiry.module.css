@@ -1,7 +1,6 @@
 /* =====================================
    MAIN SECTION
 ===================================== */
-
 .enquirySection {
   position: relative;
   width: 100%;
@@ -9,7 +8,6 @@
   background: #edf6ff;
   overflow: hidden;
 }
-
 /* =====================================
    MAIN CARD
 ===================================== */
@@ -26,18 +24,15 @@
   box-shadow: 0 5px 15px rgba(0, 29, 119, 0.12);
   overflow: hidden;
 }
-
 /* =====================================
    LEFT FORM CONTENT
 ===================================== */
-
 .formContent {
   position: relative;
   z-index: 3;
   width: 60%;
   padding: 55px 30px 55px 60px;
 }
-
 .formContent :global(.section-title) {
   background: #dce8ff;
   color: var(--c-2045B7);
@@ -45,7 +40,6 @@
 /* =====================================
    HEADING
 ===================================== */
-
 .formContent h2 {
   margin: 0 0 25px;
   color: var(--c-202025);
@@ -53,11 +47,9 @@
   font-size: var(--fs-50);
   line-height: var(--lh-50);
 }
-
 /* =====================================
    FORM FIELDS
 ===================================== */
-
 .formControl,
 .phoneField {
   width: 100%;
@@ -76,33 +68,27 @@
     border-color 0.3s ease,
     background 0.3s ease;
 }
-
 .formControl::placeholder,
 .phoneField input::placeholder {
   color: var(--c-5E6166);
   opacity: 1;
 }
-
 .formControl:focus,
 .phoneField:focus-within {
   border-color: var(--c-5e9cff);
   background: #ffffff;
 }
-
 .formControl select {
   cursor: pointer;
 }
-
 .formControl option {
   color: var(--c-202025);
 }
-
 .messageField {
   min-height: 122px;
   height: 122px;
   resize: vertical;
 }
-
 /* =====================================
    PHONE FIELD
 ===================================== */
@@ -117,12 +103,10 @@
   border-radius: 10px;
   background: #f4f4f4;
 }
-
 .phoneField:focus-within {
   border-color: var(--c-5e9cff);
   background: #fff;
 }
-
 .countryCode {
   position: relative;
   display: flex;
@@ -133,7 +117,6 @@
   font-family: var(--font-Manrope);
   font-size: var(--fs-14);
 }
-
 .countryCode select {
   position: absolute;
   inset: 0;
@@ -143,14 +126,12 @@
   cursor: pointer;
   z-index: 2;
 }
-
 .countryFlag {
   width: 24px;
   height: 16px;
   object-fit: cover;
   border-radius: 2px;
 }
-
 .phoneField input {
   width: 100%;
   min-width: 0;
@@ -165,7 +146,6 @@
 /* =====================================
    CONSENT CHECKBOX
 ===================================== */
-
 .consentLabel {
   display: flex;
   align-items: flex-start;
@@ -178,7 +158,6 @@
   line-height: var(--lh-20);
   cursor: pointer;
 }
-
 .consentLabel input {
   width: 23px;
   height: 23px;
@@ -187,18 +166,15 @@
   accent-color: var(--c-2045B7);
   cursor: pointer;
 }
-
 /* =====================================
    BUTTONS
 ===================================== */
-
 .buttonGroup {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 18px;
 }
-
 .buttonGroup :global(.commonBtn) {
   display: inline-flex;
   align-items: center;
@@ -206,7 +182,6 @@
   gap: 10px;
   text-decoration: none;
 }
-
 .secondaryBtn {
   display: inline-flex;
   align-items: center;
@@ -222,17 +197,14 @@
   text-decoration: none;
   transition: all 0.3s ease;
 }
-
 .secondaryBtn:hover {
   background: var(--c-2045B7);
   color: var(--c-ffffff);
   transform: translateY(-3px);
 }
-
 /* =====================================
    RIGHT DOCTOR PANEL
 ===================================== */
-
 .doctorPanel {
   position: absolute;
   top: 0;
@@ -243,18 +215,15 @@
   background: var(--c-3E87FD);
   overflow: visible;
 }
-
 .doctorBackground {
   position: absolute;
   inset: 0;
   border-radius: 30px;
   background-image: url("../../../assets/images/contact-bg.jpg");
 }
-
 /* =====================================
    DOCTOR IMAGE
 ===================================== */
-
 .doctorImage {
   z-index: 2;
   object-fit: contain;
@@ -266,11 +235,9 @@
   bottom: 0;
   left: -50%;
 }
-
 /* =====================================
    TABLET
 ===================================== */
-
 @media (max-width: 1024px) {
   .doctorImage {
     z-index: 2;
@@ -282,24 +249,21 @@
     position: absolute;
     bottom: 0;
     left: -40%;
-}
+  }
 }
 @media (max-width: 991px) {
   .enquirySection {
     padding: 50px 0;
   }
-
   .enquiryCard {
     min-height: auto;
     flex-direction: column;
     border-radius: 22px;
   }
-
   .formContent {
     width: 100%;
     padding: 40px 35px;
   }
-
   .doctorPanel {
     position: relative;
     width: 100%;
@@ -307,66 +271,57 @@
     border-radius: 0 0 22px 22px;
     overflow: hidden;
   }
-
   .doctorImage {
     left: 50%;
     width: 75%;
     height: 100%;
     transform: translateX(-50%);
   }
-
+  .doctorPanel {
+    display: none;
+  }
   .heading {
     font-size: var(--fs-32);
     line-height: var(--lh-42);
   }
 }
-
 /* =====================================
    MOBILE
 ===================================== */
-
-@media (max-width: 575px) {
+@media (max-width: 767px) {
   .enquirySection {
     padding: 35px 0;
   }
-
   .formContent {
     padding: 30px 20px;
   }
-
   .sectionBadge {
     font-size: var(--fs-12);
   }
-
   .heading {
     font-size: var(--fs-28);
     line-height: var(--lh-38);
     margin-bottom: 22px;
   }
-
   .formControl,
   .phoneField {
     min-height: 49px;
     font-size: var(--fs-12);
   }
-
   .messageField {
     min-height: 105px;
     height: 105px;
   }
-
   .consentLabel {
     font-size: var(--fs-12);
     line-height: var(--lh-18);
     margin: 18px 0;
   }
-
   .buttonGroup {
     align-items: stretch;
     flex-direction: column;
     gap: 12px;
   }
-
   .buttonGroup :global(.commonBtn),
   .secondaryBtn {
     width: 100%;
@@ -374,12 +329,13 @@
     justify-content: center;
     font-size: var(--fs-14);
   }
-
   .doctorPanel {
     height: 300px;
   }
-
   .doctorImage {
     width: 95%;
+  }
+  .enquirySection :global(.container-fluid) {
+    padding: 0 15px;
   }
 }
