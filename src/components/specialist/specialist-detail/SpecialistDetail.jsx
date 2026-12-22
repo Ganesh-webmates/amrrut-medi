@@ -45,9 +45,7 @@ export default function SpecialistDetail() {
     >
       <div className="container">
         <div className="row g-4">
-          {/* Main column */}
           <div className="col-12 col-lg-8">
-            {/* Profile card */}
             <article
               className={`${styles.doctorPanel} ${styles.doctorProfileCard}`}
             >
@@ -158,7 +156,7 @@ export default function SpecialistDetail() {
                 tabIndex={0}
               >
                 <section
-                  className={styles.doctorPanel}
+                  className={`${styles.doctorPanel} mb-3`}
                   aria-labelledby="doctor-about-title"
                 >
                   <div className={styles.doctorPanelHead}>
@@ -194,7 +192,7 @@ export default function SpecialistDetail() {
                 </section>
 
                 <section
-                  className={styles.doctorPanel}
+                  className={`${styles.doctorPanel} mb-3`}
                   aria-labelledby="doctor-mantra-title"
                 >
                   <div className={styles.doctorPanelHead}>
@@ -215,7 +213,7 @@ export default function SpecialistDetail() {
                 </section>
 
                 <section
-                  className={styles.doctorPanel}
+                  className={`${styles.doctorPanel} mb-3`}
                   aria-labelledby="doctor-services-title"
                 >
                   <div className={styles.doctorPanelHead}>
@@ -259,7 +257,7 @@ export default function SpecialistDetail() {
                 tabIndex={0}
               >
                 <section
-                  className={styles.doctorPanel}
+                  className={`${styles.doctorPanel} mb-3`}
                   aria-labelledby="doctor-procedures-title"
                 >
                   <div className={styles.doctorPanelHead}>
@@ -293,7 +291,7 @@ export default function SpecialistDetail() {
                 </section>
 
                 <section
-                  className={styles.doctorPanel}
+                  className={`${styles.doctorPanel} mb-3`}
                   aria-labelledby="doctor-interest-title"
                 >
                   <div className={styles.doctorPanelHead}>
@@ -333,7 +331,7 @@ export default function SpecialistDetail() {
                 tabIndex={0}
               >
                 <section
-                  className={styles.doctorPanel}
+                  className={`${styles.doctorPanel} mb-3`}
                   aria-labelledby="doctor-education-title"
                 >
                   <div className={styles.doctorPanelHead}>
@@ -380,7 +378,7 @@ export default function SpecialistDetail() {
                 </section>
 
                 <section
-                  className={styles.doctorPanel}
+                  className={`${styles.doctorPanel} mb-3`}
                   aria-labelledby="doctor-highlights-title"
                 >
                   <div className={styles.doctorPanelHead}>
@@ -420,7 +418,7 @@ export default function SpecialistDetail() {
 
             {/* Enquiry */}
             <form
-              className={`${styles.doctorPanel} ${styles.contactForm} ${styles.doctorEnquiry}`}
+              className={`${styles.doctorPanel} ${styles.contactForm} ${styles.doctorEnquiry} mb-3`}
               id="enquiry"
               method="post"
               action="#"
@@ -532,7 +530,7 @@ export default function SpecialistDetail() {
           <div className="col-12 col-lg-4">
             <div className={styles.doctorSidebar}>
               <aside
-                className={styles.doctorPanel}
+                className={`${styles.doctorPanel} mb-3`}
                 aria-labelledby="doctor-more-title"
               >
                 <div className={styles.doctorPanelHead}>

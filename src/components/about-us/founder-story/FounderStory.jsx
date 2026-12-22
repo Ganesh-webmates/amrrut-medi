@@ -48,7 +48,7 @@ export default function FounderStory() {
             </h2>
           </div>
         </div>
-        <div className="row g-5 align-items-stretch">
+        <div className="row g-4 g-lg-5 align-items-stretch">
           <div className="col-12 col-lg-4">
             <aside
               className={`${styles.aboutPageFounderCard}`}
