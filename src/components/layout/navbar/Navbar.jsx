@@ -50,14 +50,16 @@ const Navbar = () => {
           </nav>
 
           {/* Desktop CTA */}
-          <Link href="/contact-us" className="commonBtn">
+          <Link href="/contact-us" className={`${styles.desktopCTA} commonBtn`}>
             Book a Consultation
           </Link>
 
           {/* Mobile Toggle */}
           <button
             type="button"
-            className={styles.menuToggle}
+            className={`${styles.menuToggle} ${
+              menuOpen ? styles.menuToggleActive : ""
+            }`}
             onClick={() => setMenuOpen(true)}
             aria-label="Open menu"
             aria-expanded={menuOpen}
