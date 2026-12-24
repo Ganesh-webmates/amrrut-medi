@@ -1,40 +1,29 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import styles from "@/src/components/treatments/Treatments.module.css";
 import popupStyles from "@/src/components/custom-popup/CustomPopup.module.css";
-import CustomPopup from "@/src/components/custom-popup/CustomPopup";import { EnquiryFormContent } from "@/src/components/contact-us/enquiry-form/EnquiryForm";
-import heroBanner from "@/src/assets/images/bg/treatment-banner.jpg";
-import kneeOverviewImage from "@/src/assets/images/specialities/Knee-Replacement.jpg";
+import CustomPopup from "@/src/components/custom-popup/CustomPopup";
+import { EnquiryFormContent } from "@/src/components/contact-us/enquiry-form/EnquiryForm";
 import {
   FaArrowRight,
   FaBone,
   FaEnvelope,
   FaEye,
   FaHandHoldingHeart,
-  FaPhone,
   FaPhoneAlt,
   FaPlaneDeparture,
   FaTooth,
 } from "react-icons/fa";
 import { FaHouseCircleCheck, FaListCheck } from "react-icons/fa6";
+import { useTreatmentDetailMutation } from "@/src/redux/api/treatmentApi";
 
 export const treatments = [
   {
     slug: "knee-replacement",
     title: "Knee Replacement",
     menuTitle: "Knee Replacement",
-    intro:
-      "Specialist assessment, treatment coordination and personal assistance for single and bilateral knee replacement, with access to the Mumbai clinical panel.",
-    covers: "Single & bilateral knee replacement",
-    heroImage: heroBanner.src,
-    overviewImage: kneeOverviewImage.src,
-    imageAlt: "Orthopaedic surgeon reviewing an X-ray with a patient",
-    overview: [
-      "AMRRUT MEDI helps patients from the UK access specialist consultations and treatment coordination for knee conditions, joint pain and mobility concerns, from joint assessments through to advanced surgery.",
-      "Every patient's circumstances are different. Our team stays with you from the first enquiry to the return journey, so you can make informed decisions with clear communication and personal attention.",
-    ],
     services: [
       {
         icon: <FaBone />,
@@ -62,16 +51,6 @@ export const treatments = [
     slug: "eye-care",
     title: "Eye Care",
     menuTitle: "Ophthalmology – Eye Care",
-    intro:
-      "Specialist assessment, treatment coordination and personal assistance for eye conditions and vision concerns, with access to the Mumbai clinical panel.",
-    covers: "Eye conditions and vision concerns",
-    heroImage: heroBanner.src,
-    overviewImage: heroBanner.src,
-    imageAlt: "Eye Care",
-    overview: [
-      "AMRRUT MEDI helps patients from the UK access specialist consultations and treatment coordination for eye conditions and vision concerns.",
-      "Every patient's circumstances are different. Our team stays with you from the first enquiry to the return journey, so you can make informed decisions with clear communication and personal attention.",
-    ],
     services: [
       {
         icon: <FaEye />,
@@ -99,16 +78,6 @@ export const treatments = [
     slug: "dental-care",
     title: "Advanced Dental Care",
     menuTitle: "Dentistry – Advanced Dental Care",
-    intro:
-      "Specialist assessment, treatment coordination and personal assistance for dental and oral health concerns, with access to the Mumbai clinical panel.",
-    covers: "Dental and oral health concerns",
-    heroImage: heroBanner.src,
-    overviewImage: heroBanner.src,
-    imageAlt: "Advanced Dental Care",
-    overview: [
-      "AMRRUT MEDI helps patients from the UK access specialist consultations and treatment coordination for dental and oral health concerns.",
-      "Every patient's circumstances are different. Our team stays with you from the first enquiry to the return journey, so you can make informed decisions with clear communication and personal attention.",
-    ],
     services: [
       {
         icon: <FaTooth />,
@@ -134,23 +103,12 @@ export const treatments = [
   },
 ];
 
-const commonFacts = [
-  {
-    icon: <FaPlaneDeparture />,
-    label: "Travel support",
-    value: "UK to Mumbai coordination",
-  },
-  {
-    icon: <FaHandHoldingHeart />,
-    label: "Assistance",
-    value: "Personal, one-to-one",
-  },
-  {
-    icon: <FaHouseCircleCheck />,
-    label: "Aftercare",
-    value: "Return journey & next steps",
-  },
-];
+const factIcons = {
+  cover: <FaListCheck />,
+  travel_support: <FaPlaneDeparture />,
+  assistance: <FaHandHoldingHeart />,
+  aftercare: <FaHouseCircleCheck />,
+};
 
 const journeySteps = [
   {
@@ -176,7 +134,11 @@ const journeySteps = [
 ];
 
 const contacts = [
-  { icon: <FaPhoneAlt />, label: "+44 7721 881487", href: "tel:+447721881487" },
+  {
+    icon: <FaPhoneAlt />,
+    label: "+44 7721 881487",
+    href: "tel:+447721881487",
+  },
   {
     icon: <FaEnvelope />,
     label: "info@amrrutmed.com",
@@ -184,7 +146,6 @@ const contacts = [
   },
 ];
 
-// Matches the option labels in the enquiry form's "Treatment of Interest" select
 const enquiryTreatmentOptions = {
   "knee-replacement": "Orthopaedics – Knee Replacement",
   "eye-care": "Ophthalmology – Eye Care",
@@ -205,18 +166,53 @@ function SectionTitle({ children }) {
 
 export default function TreatmentDetail({ slug }) {
   const [isEnquiryOpen, setIsEnquiryOpen] = useState(false);
-  const treatment = findTreatment(slug);
-  if (!treatment) return null;
 
-  const facts = [
-    { icon: <FaListCheck />, label: "Covers", value: treatment.covers },
-    ...commonFacts,
-  ];
+  const [
+    treatmentDetail,
+    { data: treatmentResponse, isUninitialized, isLoading, isError },
+  ] = useTreatmentDetailMutation();
+
+  useEffect(() => {
+    if (slug) {
+      treatmentDetail({ body: { slug }, slug });
+    }
+  }, [slug, treatmentDetail]);
+
+  // Response shape: { success, data: { ...treatment } }
+  const apiTreatment = treatmentResponse?.data;
+
+  if (isUninitialized || isLoading) {
+    return (
+      <div className="container py-5 text-center">
+        Loading treatment details...
+      </div>
+    );
+  }
+
+  if (isError || !apiTreatment) {
+    return (
+      <div className="container py-5 text-center">
+        Unable to load treatment details.
+      </div>
+    );
+  }
+
+  const facts = (apiTreatment.highlights || []).map((fact) => ({
+    icon: factIcons[fact.key] || <FaListCheck />,
+    label: fact.label,
+    value: fact.value,
+  }));
+
+  const overview =
+    apiTreatment.description?.split(/(?:\r?\n){2,}/).filter(Boolean) || [];
+
+  // Treatments & Services is static content
+  const services = findTreatment(slug)?.services || [];
 
   const otherTreatments = treatments.filter((item) => item.slug !== slug);
 
   return (
-    <div className={`${styles.treatmentPage}`}>
+    <div className={styles.treatmentPage}>
       <section
         className={`${styles.treatmentHero} position-relative`}
         aria-labelledby="treatment-title"
@@ -225,22 +221,27 @@ export default function TreatmentDetail({ slug }) {
           <img
             className="zoom"
             id="treatment-hero-image"
-            src={treatment.heroImage}
-            alt={treatment.imageAlt}
+            src={apiTreatment.banner_image_url}
+            alt={apiTreatment.name}
           />
         </div>
+
         <div className={`${styles.treatmentHeroContent} container`}>
           <div className="row">
             <div className="col-12 col-lg-8">
               <SectionTitle>TREATMENT DETAILS</SectionTitle>
+
               <h1 className="title" id="treatment-title">
-                {treatment.title}
+                {apiTreatment.name}
               </h1>
-              <p>{treatment.intro}</p>
-              <div className={`${styles.treatmentActions}`}>
+
+              <p>{apiTreatment.short_description}</p>
+
+              <div className={styles.treatmentActions}>
                 <Link href="/contact-us#enquiry" className="commonBtn">
                   Book a Consultation
                 </Link>
+
                 <Link
                   href="/treatment"
                   className={`${styles.aboutPageOutline} text-white`}
@@ -254,21 +255,19 @@ export default function TreatmentDetail({ slug }) {
       </section>
 
       <section
-        className={`${styles.treatmentFacts}`}
+        className={styles.treatmentFacts}
         aria-label="Treatment at a glance"
       >
         <div className="container">
-          <div className={`${styles.treatmentFactsCard}`}>
+          <div className={styles.treatmentFactsCard}>
             <div className="row g-3">
               {facts.map((fact) => (
                 <div className="col-6 col-lg-3" key={fact.label}>
-                  <div className={`${styles.treatmentFact}`}>
-                    <span
-                      className={`${styles.aboutPageIcon}`}
-                      aria-hidden="true"
-                    >
+                  <div className={styles.treatmentFact}>
+                    <span className={styles.aboutPageIcon} aria-hidden="true">
                       {fact.icon}
                     </span>
+
                     <div>
                       <small>{fact.label}</small>
                       <strong>{fact.value}</strong>
@@ -282,7 +281,7 @@ export default function TreatmentDetail({ slug }) {
       </section>
 
       <section
-        className={`${styles.treatmentSection}`}
+        className={styles.treatmentSection}
         aria-label="Treatment information"
       >
         <div className="container">
@@ -290,50 +289,57 @@ export default function TreatmentDetail({ slug }) {
             <div className="col-12 col-lg-8">
               {/* Overview */}
               <div
-                className={`${styles.treatmentBlock}`}
+                className={styles.treatmentBlock}
                 aria-labelledby="treatment-overview-title"
               >
                 <SectionTitle>OVERVIEW</SectionTitle>
+
                 <h2 className="title" id="treatment-overview-title">
-                  Specialist Care, Clearly Coordinated.
+                  {apiTreatment.title}
                 </h2>
+
                 <div
                   className={`${styles.aboutPageMedia} about-page-media img-zoom`}
                 >
                   <img
                     className="zoom"
                     id="treatment-overview-image"
-                    src={treatment.overviewImage}
-                    alt={treatment.imageAlt}
+                    src={apiTreatment.image_url}
+                    alt={apiTreatment.name}
                   />
                 </div>
-                {treatment.overview.map((paragraph) => (
-                  <p className="p-content" key={paragraph}>
+
+                {overview.map((paragraph, index) => (
+                  <p className="p-content" key={index}>
                     {paragraph}
                   </p>
                 ))}
               </div>
 
+              {/* Services */}
               <div
-                className={`${styles.treatmentBlock}`}
+                className={styles.treatmentBlock}
                 aria-labelledby="treatment-help-title"
               >
                 <SectionTitle>WHAT WE CAN HELP WITH</SectionTitle>
+
                 <h2 className="title" id="treatment-help-title">
                   Treatments &amp; Services.
                 </h2>
+
                 <div className="row g-4" id="treatment-help-list">
-                  {treatment.services.map((service) => (
+                  {services.map((service) => (
                     <div className="col-12 col-md-6" key={service.title}>
                       <article
                         className={`${styles.aboutPageSpecialityCard} about-page-card about-page-speciality-card`}
                       >
                         <span
-                          className={`${styles.aboutPageIcon}`}
+                          className={styles.aboutPageIcon}
                           aria-hidden="true"
                         >
                           {service.icon}
                         </span>
+
                         <h3 className="div-title">{service.title}</h3>
                         <p className="p-content">{service.text}</p>
                       </article>
@@ -342,15 +348,18 @@ export default function TreatmentDetail({ slug }) {
                 </div>
               </div>
 
+              {/* Journey */}
               <div
-                className={`${styles.treatmentBlock}`}
+                className={styles.treatmentBlock}
                 aria-labelledby="treatment-journey-title"
               >
                 <SectionTitle>YOUR JOURNEY</SectionTitle>
+
                 <h2 className="title" id="treatment-journey-title">
                   From Enquiry to Return Journey.
                 </h2>
-                <ol className={`${styles.treatmentSteps}`}>
+
+                <ol className={styles.treatmentSteps}>
                   {journeySteps.map((step) => (
                     <li key={step.title}>
                       <h3 className="div-sub-title">{step.title}</h3>
@@ -363,18 +372,21 @@ export default function TreatmentDetail({ slug }) {
 
             <div className="col-12 col-lg-4">
               <aside
-                className={`${styles.treatmentAside}`}
+                className={styles.treatmentAside}
                 aria-labelledby="treatment-aside-title"
               >
                 <SectionTitle>NEED GUIDANCE?</SectionTitle>
+
                 <h2 className="div-title" id="treatment-aside-title">
                   Speak to Our Team.
                 </h2>
+
                 <p className="p-content">
                   Share a few details and we will guide you through the next
                   steps.
                 </p>
-                <ul className={`${styles.treatmentAsideContact}`}>
+
+                <ul className={styles.treatmentAsideContact}>
                   {contacts.map((contact) => (
                     <li key={contact.href}>
                       <a href={contact.href}>
@@ -384,6 +396,7 @@ export default function TreatmentDetail({ slug }) {
                     </li>
                   ))}
                 </ul>
+
                 <button
                   type="button"
                   className="commonBtn"
@@ -393,14 +406,15 @@ export default function TreatmentDetail({ slug }) {
                   Send My Enquiry
                 </button>
 
-                <h3 className={`${styles.treatmentAsideHeading}`}>
+                <h3 className={styles.treatmentAsideHeading}>
                   Other Treatments
                 </h3>
-                <ul className={`${styles.treatmentAsideLinks}`}>
+
+                <ul className={styles.treatmentAsideLinks}>
                   {otherTreatments.map((item) => (
-                    <li key={item.slug}>
-                      <Link href={`/treatment/${item.slug}`}>
-                        <span>{item.menuTitle}</span>
+                    <li key={item?.slug}>
+                      <Link href={`/treatment/${item?.slug}`}>
+                        <span>{item?.menuTitle}</span>
                         <FaArrowRight aria-hidden="true" />
                       </Link>
                     </li>
@@ -412,7 +426,7 @@ export default function TreatmentDetail({ slug }) {
         </div>
       </section>
 
-      {/* Closing CTA */}
+      {/* Enquiry popup */}
       <CustomPopup
         isOpen={isEnquiryOpen}
         onClose={() => setIsEnquiryOpen(false)}
@@ -420,7 +434,7 @@ export default function TreatmentDetail({ slug }) {
       >
         <EnquiryFormContent
           className={popupStyles.enquiryForm}
-          defaultTreatment={enquiryTreatmentOptions[treatment.slug]}
+          defaultTreatment={enquiryTreatmentOptions[slug] || apiTreatment.name}
         />
       </CustomPopup>
     </div>

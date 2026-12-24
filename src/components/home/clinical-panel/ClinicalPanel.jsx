@@ -50,8 +50,8 @@ const ClinicalPanel = () => {
         <div className="row g-4">
           {doctors.map((doctor) => (
             <div className="col-lg-4 col-md-6 col-12" key={doctor.id}>
-              <article className={`${styles.doctorCard} clinicalAnim`}>
-                <Link href="/specialists/specialist-detail" className="d-block">
+              <article className={`${styles.doctorCard}`}>
+                <Link href={`/specialists/${doctor?.slug}`} className="d-block">
                   <div className={styles.doctorImage}>
                     <Image
                       src={doctor.image}

@@ -1,36 +1,33 @@
+"use client";
+
 import Link from "next/link";
 import { FaBone, FaEye, FaTooth } from "react-icons/fa6";
 import styles from "@/src/components/treatments/Treatments.module.css";
 import kneeImage from "@/src/assets/images/specialities/Knee-Replacement-main.jpg";
 import eyeImage from "@/src/assets/images/specialities/ophthalmology.jpg";
 import dentalImage from "@/src/assets/images/specialities/implant-dentistry.jpg";
+import { useGetTreatmentsQuery } from "@/src/redux/api/treatmentApi";
 
 const TREATMENTS = [
   {
-    number: "01",
     slug: "knee-replacement",
-    image: kneeImage,
-    alt: "Orthopaedic surgeon reviewing an X-ray with a patient",
+    image: kneeImage.src,
     Icon: FaBone,
     title: "Knee Replacement",
     text: "Single and bilateral knee replacement, specialist assessment and treatment coordination for knee, joint and mobility concerns.",
     tags: ["Single knee", "Bilateral knee", "Specialist assessment"],
   },
   {
-    number: "02",
     slug: "eye-care",
-    image: eyeImage,
-    alt: "Ophthalmologist examining a patient's eyes",
+    image: eyeImage.src,
     Icon: FaEye,
     title: "Eye Care",
     text: "Cataract treatment, vision correction, comprehensive eye evaluations and other suitable specialist eye treatments.",
     tags: ["Cataract", "Vision correction", "Eye evaluation"],
   },
   {
-    number: "03",
     slug: "dental-care",
-    image: dentalImage,
-    alt: "Dentist treating a smiling patient",
+    image: dentalImage.src,
     Icon: FaTooth,
     title: "Advanced Dental Care",
     text: "Dental consultations, implant planning, restorative dentistry and other suitable dental treatments.",
@@ -39,6 +36,29 @@ const TREATMENTS = [
 ];
 
 export default function Treatments() {
+  const { data: treatments, isLoading, isError } = useGetTreatmentsQuery();
+
+  const apiTreatments = treatments?.data || [];
+
+  const treatmentList = apiTreatments.map((item) => {
+    const staticTreatment = TREATMENTS.find(
+      (treatment) => treatment.slug === item.slug,
+    );
+
+    return {
+      ...staticTreatment,
+      ...item,
+      image: item.image_url || staticTreatment?.image,
+      title: item.name,
+      text: item.short_description || staticTreatment?.text,
+      tags:
+        item.subcategories?.map((sub) => sub.name) ||
+        staticTreatment?.tags ||
+        [],
+      Icon: staticTreatment?.Icon || FaBone,
+    };
+  });
+
   return (
     <>
       <section
@@ -63,43 +83,47 @@ export default function Treatments() {
           </div>
 
           <div className="row g-4">
-            {TREATMENTS.map(
-              ({ number, slug, image, alt, Icon, title, text, tags }) => (
-                <div className="col-12 col-md-6 col-lg-4" key={number}>
-                  <article className={`${styles.treatmentCard}`}>
-                    <div className={`${styles.treatmentCardMedia} img-zoom`}>
-                      <img className="zoom" src={image.src} alt={alt} />
-                      <span
-                        className={`${styles.treatmentCardNumber}`}
-                        aria-hidden="true"
-                      >
-                        {number}
-                      </span>
-                    </div>
-                    <div className={`${styles.treatmentCardBody}`}>
-                      <span
-                        className={`${styles.aboutPageIcon} ${styles.treatmentCardIcon}`}
-                        aria-hidden="true"
-                      >
-                        <Icon />
-                      </span>
-                      <h3 className="div-title">{title}</h3>
-                      <p className="p-content">{text}</p>
-                      <ul
-                        className={`${styles.treatmentTags}`}
-                        aria-label="Areas covered"
-                      >
-                        {tags.map((tag) => (
-                          <li key={tag}>{tag}</li>
-                        ))}
-                      </ul>
-                      <Link href={`/treatment/${slug}`} className="commonBtn">
-                        View Treatment Details
-                      </Link>
-                    </div>
-                  </article>
-                </div>
-              ),
+            {isLoading ? (
+              <p>Loading treatments...</p>
+            ) : isError ? (
+              <p>Unable to load treatments.</p>
+            ) : (
+              treatmentList.map(
+                ({ id, slug, image, Icon, title, text, tags }) => (
+                  <div className="col-12 col-md-6 col-lg-4" key={id}>
+                    <article className={`${styles.treatmentCard}`}>
+                      <div className={`${styles.treatmentCardMedia} img-zoom`}>
+                        <img className="zoom" src={image} alt={title} />
+                      </div>
+
+                      <div className={`${styles.treatmentCardBody}`}>
+                        <span
+                          className={`${styles.aboutPageIcon} ${styles.treatmentCardIcon}`}
+                          aria-hidden="true"
+                        >
+                          <Icon />
+                        </span>
+
+                        <h3 className="div-title">{title}</h3>
+                        <p className="p-content">{text}</p>
+
+                        <ul
+                          className={`${styles.treatmentTags}`}
+                          aria-label="Areas covered"
+                        >
+                          {tags.map((tag, index) => (
+                            <li key={index}>{tag}</li>
+                          ))}
+                        </ul>
+
+                        <Link href={`/treatment/${slug}`} className="commonBtn">
+                          View Treatment Details
+                        </Link>
+                      </div>
+                    </article>
+                  </div>
+                ),
+              )
             )}
           </div>
         </div>

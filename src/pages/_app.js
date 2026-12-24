@@ -1,5 +1,7 @@
 import React, { useEffect } from "react";
 import { useRouter } from "next/router";
+import { Provider } from "react-redux";
+import { store } from "@/src/redux/store";
 // Global CSS
 import "bootstrap/dist/css/bootstrap.min.css";
 import "@/src/styles/globals.css";
@@ -108,5 +110,9 @@ export default function App({ Component, pageProps }) {
     };
   }, [router.asPath]);
 
-  return <Component {...pageProps} />;
+  return (
+    <Provider store={store}>
+      <Component {...pageProps} />
+    </Provider>
+  );
 }

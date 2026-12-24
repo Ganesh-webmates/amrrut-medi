@@ -9,7 +9,7 @@ const Breadcrumb = ({
   title,
   backgroundImage = "/images/breadcrumb-bg.jpg",
 }) => {
-  const pathname = usePathname();
+  const pathname = usePathname() || "/";
   const paths = pathname.split("/").filter(Boolean);
 
   const pageTitle =
